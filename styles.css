@@ -794,27 +794,31 @@ a {
   gap: 25px;
 }
 
+
 .nav-link {
   position: relative;
-  display: inline-flex;
-  flex-direction: column;
+  display: block;
+  height: 32px;
+  padding: 0;
   overflow: hidden;
-  padding: 12px 0;
   color: #1e293b;
   font-size: 14px;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .nav-text-wrap {
   display: flex;
   flex-direction: column;
+  transform: translateY(0);
   transition: transform 0.3s ease;
 }
 
 .nav-text,
 .nav-text-hover {
   display: block;
-  line-height: 22px;
+  height: 32px;
+  line-height: 32px;
   white-space: nowrap;
 }
 
@@ -823,8 +827,9 @@ a {
 }
 
 .nav-link:hover .nav-text-wrap {
-  transform: translateY(-22px);
+  transform: translateY(-32px);
 }
+
 
 .nav-link.active {
   color: #c49a36;
