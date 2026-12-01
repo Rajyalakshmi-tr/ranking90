@@ -784,3 +784,132 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== TR Global Rankings Animated Navigation ===== */
+
+.main-nav.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 12px 0;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-text-wrap {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+
+.nav-text,
+.nav-text-hover {
+  display: block;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.nav-text-hover {
+  color: #c49a36;
+}
+
+.nav-link:hover .nav-text-wrap {
+  transform: translateY(-22px);
+}
+
+.nav-link.active {
+  color: #c49a36;
+}
+
+.nav-underline {
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #c49a36;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover .nav-underline,
+.nav-link.active .nav-underline {
+  width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-cta {
+  color: #102b60;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.nav-cta:hover {
+  color: #c49a36;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-line {
+  display: block;
+  width: 25px;
+  height: 2px;
+  margin: 5px 0;
+  background: #102b60;
+  transition: 0.3s;
+}
+
+/* Mobile navigation */
+@media (max-width: 950px) {
+  .nav-class-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-nav.nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    order: 3;
+  }
+
+  .main-nav.nav.show {
+    display: flex;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .nav-link {
+    width: 100%;
+  }
+
+  .header-buttons {
+    display: none;
+  }
+}

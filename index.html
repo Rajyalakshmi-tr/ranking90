@@ -9,31 +9,89 @@
 </head>
 <body>
   <!-- Navigation Header -->
-  <header class="site-header">
-    <div class="nav-class-wrapper">
-      <a href="index.html" class="brand">
-        <span class="brand-logo">TR</span>
-        <div class="brand-text">
-          <span class="brand-name">GLOBAL RANKINGS</span>
-          <span class="brand-subtitle">WORLD UNIVERSITY INTELLIGENCE</span>
-        </div>
+  
+<!-- TR GLOBAL RANKINGS HEADER -->
+<header class="site-header">
+  <div class="nav-class-wrapper">
+
+    <!-- TR Logo -->
+    <a href="index.html" class="brand">
+      <span class="brand-logo">TR</span>
+      <div class="brand-text">
+        <span class="brand-name">RANKINGS</span>
+        <span class="brand-subtitle">WORLD UNIVERSITY INTELLIGENCE</span>
+      </div>
+    </a>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav nav" id="mainNav"
+         role="navigation" aria-label="Main navigation">
+
+      <a href="index.html" class="nav-link active"
+         aria-current="page">
+        <span class="nav-text-wrap">
+          <span class="nav-text">Home</span>
+          <span class="nav-text-hover">Home</span>
+        </span>
+        <span class="nav-underline"></span>
       </a>
 
-      <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+      <a href="rankings.html" class="nav-link">
+        <span class="nav-text-wrap">
+          <span class="nav-text">Rankings</span>
+          <span class="nav-text-hover">Rankings</span>
+        </span>
+        <span class="nav-underline"></span>
+      </a>
 
-      <nav class="main-nav">
-        <a href="index.html" class="active">Home</a>
-        <a href="methodology.html">Methodology</a>
-        <a href="rankings.html">Rankings</a>
-        <a href="mailto:admin@trranking.com">Contact</a>
-      </nav>
+      <a href="methodology.html" class="nav-link">
+        <span class="nav-text-wrap">
+          <span class="nav-text">Methodology</span>
+          <span class="nav-text-hover">Methodology</span>
+        </span>
+        <span class="nav-underline"></span>
+      </a>
 
-      <div class="header-buttons">
-        <button class="btn-login" onclick="openContact(); return false;">Contact Us</button>
-        <button class="btn-register" onclick="openDataHub(); return false;">Submit Data</button>
-      </div>
+      
+      <a href="about.html" class="nav-link">
+        <span class="nav-text-wrap">
+          <span class="nav-text">About</span>
+          <span class="nav-text-hover">About</span>
+        </span>
+        <span class="nav-underline"></span>
+      </a>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+
+      <a href="mailto:admin@trranking.com"
+         class="nav-cta">
+        Get In Touch
+      </a>
+
+      <button class="btn-register"
+              onclick="openDataHub()">
+        Submit Data
+      </button>
+
+      <button class="menu-toggle"
+              id="menuToggle"
+              onclick="toggleMobileMenu()"
+              aria-label="Toggle menu"
+              aria-expanded="false"
+              aria-controls="mainNav">
+
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+        <span class="menu-line"></span>
+
+      </button>
+
     </div>
-  </header>
+
+  </div>
+</header>
 
   <!-- Hero Section -->
   <main class="hero">
