@@ -845,11 +845,25 @@ a {
   transition: width 0.3s ease;
 }
 
-.nav-link:hover .nav-underline,
-.nav-link.active .nav-underline {
+/* Underline follows the hovered menu item */
+.nav-link:hover .nav-underline
+ {
   width: 100%;
 }
 
+/* Keep Home underlined when no other item is hovered */
+.main-nav:hover .nav-link.active:not(:hover) .nav-underline {
+    width: 0;
+}
+
+.nav-link.active .nav-underline {
+    width: 100%;
+}
+
+/* Remove conflicting old underline */
+.main-nav > a.active::after {
+    display: none;
+}
 .header-actions {
   display: flex;
   align-items: center;
