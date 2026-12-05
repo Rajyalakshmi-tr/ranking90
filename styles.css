@@ -1187,3 +1187,73 @@ a {
     backdrop-filter: none;
   }
 }
+
+/* ===== Header layout fix (keep this LAST) ===== */
+
+/* Stop items from squeezing, clipping and wrapping */
+.nav-class-wrapper { flex-wrap: nowrap; gap: 16px; }
+.brand,
+.header-actions { flex-shrink: 0; }
+.main-nav.nav { flex-wrap: nowrap; flex-shrink: 0; align-items: center; }
+.nav-link { flex-shrink: 0; width: auto; white-space: nowrap; }
+.nav-cta,
+.btn-register { white-space: nowrap; }
+
+/* Rankings + arrow sit side by side */
+.nav-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0;
+  padding: 0;
+}
+.nav-item .nav-link { display: block; }
+.dropdown-toggle {
+  -webkit-appearance: none;
+  appearance: none;
+  width: auto;
+  height: auto;
+  padding: 4px 6px;
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  line-height: 1;
+}
+
+/* Logo image as a circle */
+.brand-logo img { border-radius: 50%; }
+
+/* Desktop dropdown: centered under Rankings, no hover gap */
+@media (min-width: 951px) {
+  .dropdown-menu {
+    top: 100%;
+    left: 50%;
+    width: max-content;
+    min-width: 230px;
+    transform: translate(-50%, 8px);
+  }
+  .nav-item:hover .dropdown-menu,
+  .nav-item:focus-within .dropdown-menu,
+  .nav-item.open .dropdown-menu {
+    transform: translate(-50%, 0);
+  }
+  .dropdown-menu::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    height: 14px;
+  }
+}
+
+/* Medium screens (951px to 1150px): tighten spacing so everything fits */
+@media (min-width: 951px) and (max-width: 1150px) {
+  .nav-class-wrapper { padding: 8px 16px; gap: 10px; }
+  .brand-name { font-size: 14px; letter-spacing: 0.4px; }
+  .nav-link { padding: 0 9px; font-size: 13px; }
+  .nav-underline { left: 9px; right: 9px; }
+  .nav-cta { padding: 8px 14px; font-size: 13px; }
+  .btn-register { padding: 9px 14px; font-size: 13px; }
+}
