@@ -874,36 +874,14 @@ a {
   transition: width 0.3s ease;
 }
 
-/* Underline for each menu item */
-.nav-link .nav-underline {
-  width: 100%;
-}
 
-.nav-link:hover .nav-underline {
-  width: 100%;
-  background: #2563eb;
-}
-
-.nav-link.active .nav-underline {
-  width: 100%;
-  background: #c49a36;
-}
 
 /* Remove conflicting old underline */
 .main-nav > a.active::after {
   display: none;
 }
 
-/* Fix underline overlap */
-.nav-underline {
-  position: absolute;
-  bottom: -8px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: #e5e5e5;
-  transition: all 0.3s ease;
-}
+
 .header-actions {
   display: flex;
   align-items: center;
@@ -989,5 +967,223 @@ a {
 
   .header-buttons {
     display: none;
+  }
+}
+
+/* ===== Dropdown menu ===== */
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0;
+}
+
+.dropdown-toggle {
+  background: none;
+  border: 0;
+  padding: 4px;
+  font-size: 11px;
+  color: #1e293b;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 230px;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 1100;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dropdown-menu a:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+/* Show on hover, keyboard focus, or click */
+.nav-item:hover .dropdown-menu,
+.nav-item:focus-within .dropdown-menu,
+.nav-item.open .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-item:hover .dropdown-toggle,
+.nav-item.open .dropdown-toggle {
+  transform: rotate(180deg);
+  color: #2563eb;
+}
+
+/* Mobile: dropdown becomes an expandable list inside the drawer */
+@media (max-width: 950px) {
+  .nav-item {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0;
+  }
+
+  .nav-item .nav-link { width: auto; flex: 1; }
+
+  .dropdown-toggle { font-size: 14px; padding: 8px 10px; }
+
+  .dropdown-menu {
+    position: static;
+    display: none;
+    width: 100%;
+    min-width: 0;
+    padding: 0 0 6px 14px;
+    border: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-item.open .dropdown-menu { display: block; }
+}
+
+/* ===== Glass capsule menu bar (dark theme) ===== */
+
+/* Dark gradient behind the header so the glass is visible */
+.site-header {
+  background:
+    radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.45), transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(124, 58, 237, 0.35), transparent 45%),
+    #0a0f1f;
+  padding: 14px 16px;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+/* The glass capsule */
+.nav-class-wrapper {
+  position: relative;
+  isolation: isolate;
+  max-width: 1200px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 8px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.nav-class-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* Logo in a glass circle */
+.brand > .brand-logo {
+  border-radius: 50%;
+  padding: 3px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Menu links */
+.main-nav.nav { gap: 6px; }
+.nav-link { padding: 0 14px; color: #ffffff; }
+.nav-link:hover { color: #60a5fa; }
+.nav-text-hover { color: #60a5fa; }
+.nav-link.active { color: #60a5fa; }
+
+/* Underline: slides in under the item the cursor is on */
+.nav-underline {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  width: auto;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover .nav-underline,
+.nav-link.active .nav-underline { transform: scaleX(1); }
+.main-nav:hover .nav-link.active:not(:hover) .nav-underline { transform: scaleX(0); }
+
+/* Buttons */
+.nav-cta {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+.nav-cta:hover { color: #ffffff; }
+.btn-register {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  box-shadow: none;
+}
+.btn-register:hover { background: rgba(255, 255, 255, 0.22); border-color: #60a5fa; }
+
+/* Dropdown in glass style */
+.dropdown-toggle { color: #ffffff; }
+.dropdown-menu {
+  background: rgba(15, 23, 42, 0.82);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.dropdown-menu a { color: #ffffff; }
+.dropdown-menu a:hover { background: rgba(96, 165, 250, 0.18); color: #93c5fd; }
+
+/* Hide drawer pieces if you added them earlier */
+.drawer-head,
+.drawer-cta,
+.nav-overlay { display: none; }
+
+/* Mobile */
+@media (max-width: 950px) {
+  .site-header { padding: 10px; }
+  .nav-class-wrapper { padding: 8px 14px; min-height: 56px; border-radius: 28px; }
+  .main-nav.nav { border-top: 1px solid rgba(255, 255, 255, 0.18); padding: 14px 0 8px; }
+  .nav-link { padding: 0; }
+  .nav-underline { left: 0; right: 0; }
+  .menu-toggle {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .menu-line { background: #ffffff; }
+  .dropdown-menu {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
