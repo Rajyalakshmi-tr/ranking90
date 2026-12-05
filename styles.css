@@ -1257,3 +1257,142 @@ a {
   .nav-cta { padding: 8px 14px; font-size: 13px; }
   .btn-register { padding: 9px 14px; font-size: 13px; }
 }
+
+/* ===== Header: light bar + white capsule menu (matches reference) ===== */
+
+.site-header {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  padding: 0;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+
+/* Remove the old dark glass capsule around the whole bar */
+.nav-class-wrapper {
+  max-width: 1280px;
+  min-height: 86px;
+  margin: 0 auto;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+.nav-class-wrapper::before { display: none; }
+.brand,
+.header-actions { flex-shrink: 0; }
+
+/* Logo: plain image, dark text */
+.brand .brand-logo {
+  border-radius: 8px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.brand-logo img { border-radius: 0; }
+.brand-name { color: #0f2a4a; }
+
+/* White capsule that holds the menu links */
+.main-nav.nav {
+  gap: 4px;
+  padding: 10px 18px;
+  background: #ffffff;
+  border: 1px solid #e8edf3;
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+/* Menu links: dark navy text */
+.nav-link {
+  flex-shrink: 0;
+  width: auto;
+  padding: 0 14px;
+  color: #1e293b;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nav-link:hover,
+.nav-link.active { color: #0f2a4a; }
+.nav-text-hover { color: #0f2a4a; }
+
+/* Navy underline under the hovered item (and the active page) */
+.nav-underline {
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #0f2a4a;
+}
+
+/* Get In Touch: white outline pill */
+.nav-cta {
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  color: #0f2a4a;
+  padding: 11px 26px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+.nav-cta:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f2a4a;
+  transform: translateY(-2px);
+}
+
+/* Submit Data: solid blue (delete this button in index.html if you don't want it) */
+.btn-register {
+  background: #2563eb;
+  border: 1.5px solid #2563eb;
+  color: #ffffff;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+.btn-register:hover { background: #1d4ed8; border-color: #1d4ed8; }
+
+/* Medium screens: tighten so everything fits on one row */
+@media (min-width: 951px) and (max-width: 1150px) {
+  .nav-class-wrapper { padding: 0 16px; gap: 10px; }
+  .brand-name { display: none; }
+  .main-nav.nav { padding: 8px 10px; }
+  .nav-link { padding: 0 9px; font-size: 14px; }
+  .nav-underline { left: 9px; right: 9px; }
+  .nav-cta { padding: 9px 16px; font-size: 14px; }
+  .btn-register { padding: 9px 14px; font-size: 13px; }
+}
+
+/* Mobile */
+@media (max-width: 950px) {
+  .site-header { padding: 0; }
+  .nav-class-wrapper { flex-wrap: wrap; min-height: 70px; padding: 10px 16px; }
+  .brand-name { display: none; }
+
+  .main-nav.nav {
+    width: 100%;
+    flex-shrink: 1;
+    padding: 12px 16px;
+    border-radius: 16px;
+    border-top: 1px solid #e8edf3;
+  }
+  .nav-link { width: 100%; padding: 0; }
+  .nav-underline { left: 0; right: 0; }
+
+  .nav-cta { padding: 8px 16px; font-size: 13px; }
+  .btn-register { padding: 8px 12px; font-size: 13px; }
+
+  .menu-toggle {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  }
+  .menu-line { background: #0f2a4a; }
+}
