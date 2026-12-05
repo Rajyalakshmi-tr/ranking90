@@ -16,77 +16,90 @@
 
     <!-- TR Logo -->
     <a href="index.html" class="brand">
-      <span class="brand-logo"><img src="TR_logo.png" alt="TR Global Rankings Logo" class="brand-logo"></span>
+      <img src="TR_logo.png" alt="TR Global Rankings Logo" class="brand-logo">
       <div class="brand-text">
         <span class="brand-name">TR RANKINGS</span>
-              </div>
-              
-            </a>
+      </div>
+    </a>
 
-    <!-- Main Navigation -->
-    <nav class="main-nav nav" id="mainNav"
-         role="navigation" aria-label="Main navigation">
+    <!-- Glass Circle Menu Container -->
+    <div class="glass-menu">
+      <nav class="main-nav nav" id="mainNav"
+           role="navigation" aria-label="Main navigation">
 
-      <a href="index.html" class="nav-link active"
-         aria-current="page">
-        <span class="nav-text-wrap">
-          <span class="nav-text">Home</span>
-          <span class="nav-text-hover">Home</span>
-        </span>
-        <span class="nav-underline"></span>
-      </a>
+        <a href="index.html" class="nav-link active"
+           aria-current="page">
+          <span class="nav-text-wrap">
+            <span class="nav-text">Home</span>
+            <span class="nav-text-hover">Home</span>
+          </span>
+          <span class="nav-underline"></span>
+        </a>
 
-      <a href="rankings.html" class="nav-link">
-        <span class="nav-text-wrap">
-          <span class="nav-text">Rankings</span>
-          <span class="nav-text-hover">Rankings</span>
-        </span>
-        <span class="nav-underline"></span>
-      </a>
+        <div class="nav-item">
+  <a href="rankings.html" class="nav-link">
+    <span class="nav-text-wrap">
+      <span class="nav-text">Rankings</span>
+      <span class="nav-text-hover">Rankings</span>
+    </span>
+    <span class="nav-underline"></span>
+  </a>
+  <button class="dropdown-toggle" onclick="toggleDropdown(this)"
+          aria-label="Open Rankings submenu" aria-expanded="false">▾</button>
+  <div class="dropdown-menu">
+    <a href="rankings.html">World Rankings</a>
+    <a href="rankings.html?view=country">Rankings by Country</a>
+    <a href="rankings.html?view=subject">Rankings by Subject</a>
+    <a href="methodology.html">How We Rank</a>
+  </div>
+</div>
 
-      <a href="methodology.html" class="nav-link">
-        <span class="nav-text-wrap">
-          <span class="nav-text">Methodology</span>
-          <span class="nav-text-hover">Methodology</span>
-        </span>
-        <span class="nav-underline"></span>
-      </a>
+        <a href="methodology.html" class="nav-link">
+          <span class="nav-text-wrap">
+            <span class="nav-text">Methodology</span>
+            <span class="nav-text-hover">Methodology</span>
+          </span>
+          <span class="nav-underline"></span>
+        </a>
 
-      
-      <a href="about.html" class="nav-link">
-        <span class="nav-text-wrap">
-          <span class="nav-text">About</span>
-          <span class="nav-text-hover">About</span>
-        </span>
-        <span class="nav-underline"></span>
-      </a>
-    </nav>
+        <a href="about.html" class="nav-link">
+          <span class="nav-text-wrap">
+            <span class="nav-text">About</span>
+            <span class="nav-text-hover">About</span>
+          </span>
+          <span class="nav-underline"></span>
+        </a>
+      </nav>
 
-    <!-- Header Actions -->
-    <div class="header-actions">
+      <div class="menu-divider"></div>
 
-      <a href="mailto:admin@trranking.com"
-         class="nav-cta">
-        Get In Touch
-      </a>
+      <!-- Header Actions inside glass menu -->
+      <div class="header-actions">
 
-      <button class="btn-register"
-              onclick="openDataHub()">
-        Submit Data
-      </button>
+        <a href="mailto:admin@trranking.com"
+           class="nav-cta">
+          Get In Touch
+        </a>
 
-      <button class="menu-toggle"
-              id="menuToggle"
-              onclick="toggleMobileMenu()"
-              aria-label="Toggle menu"
-              aria-expanded="false"
-              aria-controls="mainNav">
+        <button class="btn-register"
+                onclick="openDataHub()">
+          Submit Data
+        </button>
+      </div>
+    </div>
 
-        <span class="menu-line"></span>
-        <span class="menu-line"></span>
-        <span class="menu-line"></span>
+    <button class="menu-toggle"
+            id="menuToggle"
+            onclick="toggleMobileMenu()"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="mainNav">
 
-      </button>
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+      <span class="menu-line"></span>
+
+    </button>
 
     </div>
 
@@ -424,6 +437,22 @@
         document.body.style.overflow = 'auto';
       }
     }
+
+    function toggleDropdown(btn) {
+  const item = btn.closest('.nav-item');
+  const open = item.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+}
+
+// Close dropdowns when clicking elsewhere
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('.nav-item.open').forEach(function (item) {
+    if (!item.contains(e.target)) {
+      item.classList.remove('open');
+      item.querySelector('.dropdown-toggle').setAttribute('aria-expanded', 'false');
+    }
+  });
+});
 
     // Open DataHub modal
     function openDataHub() {

@@ -26,23 +26,50 @@ a {
 
 .site-header {
   width: 100%;
-  background: #ffffff;
-  border-bottom: 1px solid #e5e5e5;
+  background: #0a0a0a;
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 20px 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  border-bottom: 2px solid #2563eb;
 }
 
 .nav-class-wrapper {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 12px 5%;
+  padding: 0 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 25px;
   min-height: 82px;
+}
+
+/* Glass Circle Menu Container */
+.glass-menu {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 100px;
+  padding: 15px 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  transition: all 0.3s ease;
+}
+
+.glass-menu:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.menu-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .brand {
@@ -55,16 +82,18 @@ a {
 }
 
 .brand-logo {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  background: #2563eb;
-  color: #ffffff;
-  font-size: 20px;
-  font-weight: 800;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: contain;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .brand-text {
@@ -76,7 +105,7 @@ a {
   font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.8px;
-  color: #0f172a;
+  color: #ffffff;
   white-space: nowrap;
 }
 
@@ -90,28 +119,21 @@ a {
 .main-nav > a {
   position: relative;
   padding: 10px 0;
-  color: #333;
+  color: #ffffff;
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .main-nav > a:hover,
 .main-nav > a.active {
-  color: #2563eb;
+  color: #60a5fa;
 }
 
 .main-nav > a.active::after {
-  content: "";
-  position: absolute;
-  bottom: 2px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: #2563eb;
-  border-radius: 2px;
+  display: none;
 }
 
 .header-buttons {
@@ -124,11 +146,11 @@ a {
 .btn-login,
 .btn-register {
   padding: 11px 20px;
-  border-radius: 7px;
+  border-radius: 50px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
 }
 
 .btn-login {
@@ -140,6 +162,7 @@ a {
 .btn-login:hover {
   border-color: #2563eb;
   color: #2563eb;
+  transform: translateY(-2px);
 }
 
 .btn-register {
@@ -152,7 +175,8 @@ a {
 .btn-register:hover {
   background: #1d4ed8;
   border-color: #1d4ed8;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
 }
 
 .menu-toggle {
@@ -801,10 +825,15 @@ a {
   height: 32px;
   padding: 0;
   overflow: hidden;
-  color: #1e293b;
+  color: #ffffff;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #60a5fa;
 }
 
 .nav-text-wrap {
@@ -845,24 +874,35 @@ a {
   transition: width 0.3s ease;
 }
 
-/* Underline follows the hovered menu item */
-.nav-link:hover .nav-underline
- {
+/* Underline for each menu item */
+.nav-link .nav-underline {
   width: 100%;
 }
 
-/* Keep Home underlined when no other item is hovered */
-.main-nav:hover .nav-link.active:not(:hover) .nav-underline {
-    width: 0;
+.nav-link:hover .nav-underline {
+  width: 100%;
+  background: #2563eb;
 }
 
 .nav-link.active .nav-underline {
-    width: 100%;
+  width: 100%;
+  background: #c49a36;
 }
 
 /* Remove conflicting old underline */
 .main-nav > a.active::after {
-    display: none;
+  display: none;
+}
+
+/* Fix underline overlap */
+.nav-underline {
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #e5e5e5;
+  transition: all 0.3s ease;
 }
 .header-actions {
   display: flex;
@@ -871,21 +911,39 @@ a {
 }
 
 .nav-cta {
-  color: #102b60;
+  color: #ffffff;
   font-weight: 600;
   font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 50px;
+  transition: all 0.3s ease;
 }
 
 .nav-cta:hover {
-  color: #c49a36;
+  color: #60a5fa;
+  transform: translateY(-2px);
 }
 
 .menu-toggle {
   display: none;
-  background: transparent;
-  border: 0;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
   cursor: pointer;
-  padding: 8px;
+  padding: 12px;
+  width: 50px;
+  height: 50px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.menu-toggle:hover {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.3);
+  transform: scale(1.1);
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.15);
 }
 
 .menu-line {
@@ -895,6 +953,7 @@ a {
   margin: 5px 0;
   background: #102b60;
   transition: 0.3s;
+  border-radius: 2px;
 }
 
 /* Mobile navigation */
