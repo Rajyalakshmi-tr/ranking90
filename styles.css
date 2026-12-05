@@ -1396,3 +1396,21 @@ a {
   }
   .menu-line { background: #0f2a4a; }
 }
+
+/* ===== Header background color (matches reference screenshot) ===== */
+
+.site-header {
+  background: linear-gradient(90deg, #ffffff 0%, #f6f7f9 55%, #eceff3 100%) !important;
+  border-bottom: 1px solid #e6e9ee;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+/* Capsule stays pure white so it stands out from the bar */
+.main-nav.nav {
+  background: #ffffff;
+}
+
+/* Mobile: dropdown panel matches */
+@media (max-width: 950px) {
+  .main-nav.nav { background: #ffffff; }
+}
