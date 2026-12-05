@@ -36,23 +36,13 @@
           <span class="nav-underline"></span>
         </a>
 
-        <div class="nav-item">
-  <a href="rankings.html" class="nav-link">
-    <span class="nav-text-wrap">
-      <span class="nav-text">Rankings</span>
-      <span class="nav-text-hover">Rankings</span>
-    </span>
-    <span class="nav-underline"></span>
-  </a>
-  <button class="dropdown-toggle" onclick="toggleDropdown(this)"
-          aria-label="Open Rankings submenu" aria-expanded="false">▾</button>
-  <div class="dropdown-menu">
-    <a href="rankings.html">World Rankings</a>
-    <a href="rankings.html?view=country">Rankings by Country</a>
-    <a href="rankings.html?view=subject">Rankings by Subject</a>
-    <a href="methodology.html">How We Rank</a>
-  </div>
-</div>
+        <a href="rankings.html" class="nav-link">
+  <span class="nav-text-wrap">
+    <span class="nav-text">Rankings</span>
+    <span class="nav-text-hover">Rankings</span>
+  </span>
+  <span class="nav-underline"></span>
+</a>
 
         <a href="methodology.html" class="nav-link">
           <span class="nav-text-wrap">
@@ -438,22 +428,7 @@
       }
     }
 
-    function toggleDropdown(btn) {
-  const item = btn.closest('.nav-item');
-  const open = item.classList.toggle('open');
-  btn.setAttribute('aria-expanded', open);
-}
-
-// Close dropdowns when clicking elsewhere
-document.addEventListener('click', function (e) {
-  document.querySelectorAll('.nav-item.open').forEach(function (item) {
-    if (!item.contains(e.target)) {
-      item.classList.remove('open');
-      item.querySelector('.dropdown-toggle').setAttribute('aria-expanded', 'false');
-    }
-  });
-});
-
+    
     // Open DataHub modal
     function openDataHub() {
       openModal('datahubModal');
