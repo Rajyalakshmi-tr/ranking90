@@ -273,7 +273,7 @@ img { max-width: 100%; }
 .uni-hero{position:relative;min-height:100vh;display:flex;align-items:center;
   background:
    linear-gradient(90deg,rgba(6,16,38,.92) 0%,rgba(6,16,38,.78) 38%,rgba(6,16,38,.25) 72%,rgba(6,16,38,.10) 100%),
-   url("hero_bg.png") center / cover no-repeat;}
+   url("images/hero_bg.png") center / cover no-repeat;}
 .uni-hero-inner{width:100%;max-width:1200px;margin:0 auto;padding:120px 32px 140px}
 .uni-content{max-width:620px}
 .uni-tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;
