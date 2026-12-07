@@ -1,3 +1,11 @@
+/* ==========================================================
+   TR RANKINGS - styles.css (clean rewrite)
+   Sections:
+   1. Base            5. Hero + countdown
+   2. Header          6. Features
+   3. Menu capsule    7. Forms (data hub / search)
+   4. Mobile menu     8. Contact + footer + responsive
+   ========================================================== */
 
 /* ---------- 1. Base ---------- */
 :root {
@@ -261,94 +269,39 @@ img { max-width: 100%; }
   .nav-cta { display: none; }   /* Get In Touch is also in the hero and footer */
 }
 
-/* ---------- 5. Hero + countdown ---------- */
-.hero {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 60px 24px 80px;
-  text-align: center;
-  background: #ffffff;
-}
-
-.launch-banner {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 24px;
-  padding: 6px 16px;
-  background: #ffffff;
-  border-radius: 20px;
-  color: var(--blue);
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.hero-title,
-.hero h1 {
-  margin: 0 0 16px;
-  color: var(--text);
-  font-size: clamp(36px, 5vw, 48px);
-  line-height: 1.15;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.hero-description {
-  max-width: 680px;
-  margin: 0 auto 36px;
-  color: var(--muted);
-  font-size: 18px;
-  line-height: 1.6;
-}
-.hero-description strong { color: var(--text); font-weight: 700; }
-.hero-description a { color: var(--blue); text-decoration: underline; }
-.hero-description a:hover { color: #1976d2; }
-
-.countdown-container {
-  max-width: 600px;
-  margin: 0 auto 48px;
-  padding: 32px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-}
-
-.countdown-label {
-  margin-bottom: 16px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
-
-.countdown-timer { display: flex; justify-content: center; gap: 20px; }
-
-.countdown-item {
-  min-width: 85px;
-  padding: 14px 18px;
-  background: var(--soft-bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  text-align: center;
-}
-
-.countdown-number {
-  color: var(--blue);
-  font-size: 28px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.countdown-label-small {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-}
+/* ---------- 5. Hero (campus photo) + countdown ---------- */
+.uni-hero{position:relative;min-height:100vh;display:flex;align-items:center;
+  background:
+   linear-gradient(90deg,rgba(6,16,38,.92) 0%,rgba(6,16,38,.78) 38%,rgba(6,16,38,.25) 72%,rgba(6,16,38,.10) 100%),
+   url("hero_bg.png") center / cover no-repeat;}
+.uni-hero-inner{width:100%;max-width:1200px;margin:0 auto;padding:120px 32px 140px}
+.uni-content{max-width:620px}
+.uni-tag{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);
+  font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.uni-tag i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+.uni-title{margin:22px 0 18px;font-size:clamp(2.3rem,5.2vw,4rem);line-height:1.08;font-weight:800;letter-spacing:-.02em;color:#fff}
+.uni-title span{color:#7db3ff}
+.uni-text{font-size:1.1rem;line-height:1.7;color:rgba(255,255,255,.86);max-width:520px}
+.uni-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.uni-btn{padding:14px 30px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;transition:.25s}
+.uni-btn.primary{background:#2563eb;color:#fff;box-shadow:0 10px 28px rgba(37,99,235,.45)}
+.uni-btn.primary:hover{background:#1d4ed8;transform:translateY(-2px)}
+.uni-btn.ghost{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.uni-btn.ghost:hover{background:#fff;color:#0f2a4a}
+.uni-countdown{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.1);
+  backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.2);color:#fff}
+.uni-cd-inner{max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;flex-wrap:wrap}
+.uni-cd-label{font-size:.9rem;color:rgba(255,255,255,.85)}
+.uni-cd-label b{display:block;color:#fff;font-size:1rem}
+.uni-cd-boxes{display:flex;gap:28px}
+.uni-cd-box{text-align:center;min-width:60px}
+.uni-cd-box strong{display:block;font-size:2rem;font-weight:800;line-height:1}
+.uni-cd-box small{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+@media(max-width:700px){.uni-hero-inner{padding:100px 20px 190px}
+ .uni-hero{background:linear-gradient(180deg,rgba(6,16,38,.85) 0%,rgba(6,16,38,.6) 100%),url("hero-bg.jpg") center/cover no-repeat}
+ .uni-cd-inner{justify-content:center;padding:16px 20px}.uni-cd-boxes{gap:18px}.uni-cd-box strong{font-size:1.5rem}}
 
 .hero-actions { margin-top: 40px; text-align: center; }
 
