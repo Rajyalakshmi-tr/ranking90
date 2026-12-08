@@ -251,45 +251,49 @@ img { max-width: 100%; }
 
 /* ---------- 5. Hero (campus photo) + countdown ---------- */
 /* Background image: hero_bg.png in the same folder as this file */
+
 .uni-hero {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: calc(100vh - 86px);
-  background:
-    linear-gradient(90deg,
-      rgba(6, 16, 38, 0.92) 0%,
-      rgba(6, 16, 38, 0.78) 38%,
-      rgba(6, 16, 38, 0.25) 72%,
-      rgba(6, 16, 38, 0.10) 100%),
-    url("./hero_bg.png") center / cover no-repeat;
+    position: relative;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 20, 55, 0.88) 0%,
+            rgba(8, 20, 55, 0.65) 55%,
+            rgba(8, 20, 55, 0.35) 100%
+        ),
+        url("./hero_bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
+
+
 
 .uni-hero-inner {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 120px 32px 140px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 30px;
 }
 
-.uni-content { max-width: 620px; }
+.uni-title {
+    color: #ffffff;
+}
+
+.uni-text {
+    color: #e2e8f0;
+}
 
 .uni-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 999px;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: #ffffff;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+    color: #ffffff;
 }
+
 .uni-tag i {
   flex-shrink: 0;
   width: 8px;
