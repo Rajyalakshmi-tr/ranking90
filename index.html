@@ -8,165 +8,136 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Navigation Header -->
-  
-<!-- TR GLOBAL RANKINGS HEADER -->
-<header class="site-header">
-  <div class="nav-class-wrapper">
 
-    <!-- TR Logo -->
-    <a href="index.html" class="brand">
-      <span class="brand-logo"><img src="images/TR_logo.png" alt="TR Global Rankings Logo"></span>
-    </a>
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="nav-class-wrapper">
 
-    <!-- Main Navigation (one glass capsule) -->
-    <nav class="main-nav nav" id="mainNav"
-         role="navigation" aria-label="Main navigation">
-
-      <a href="index.html" class="nav-link active" aria-current="page">
-        <span class="nav-text-wrap">
-          <span class="nav-text">Home</span>
-          <span class="nav-text-hover">Home</span>
-        </span>
-        <span class="nav-underline"></span>
+      <!-- Logo -->
+      <a href="index.html" class="brand" aria-label="TR Rankings home">
+        <span class="brand-logo"><img src="./TR_logo.png" alt="TR Rankings logo"></span>
       </a>
 
+      <!-- Main navigation (glass capsule) -->
+      <nav class="main-nav nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link active" aria-current="page">
+          <span class="nav-text-wrap">
+            <span class="nav-text">Home</span>
+            <span class="nav-text-hover">Home</span>
+          </span>
+          <span class="nav-underline"></span>
+        </a>
 
-      <a href="methodology.html" class="nav-link">
-        <span class="nav-text-wrap">
-          <span class="nav-text">Methodology</span>
-          <span class="nav-text-hover">Methodology</span>
-        </span>
-        <span class="nav-underline"></span>
-      </a>
+        <a href="methodology.html" class="nav-link">
+          <span class="nav-text-wrap">
+            <span class="nav-text">Methodology</span>
+            <span class="nav-text-hover">Methodology</span>
+          </span>
+          <span class="nav-underline"></span>
+        </a>
 
-      <a href="about.html" class="nav-link">
-        <span class="nav-text-wrap">
-          <span class="nav-text">About</span>
-          <span class="nav-text-hover">About</span>
-        </span>
-        <span class="nav-underline"></span>
-      </a>
-    </nav>
+        <a href="about.html" class="nav-link">
+          <span class="nav-text-wrap">
+            <span class="nav-text">About</span>
+            <span class="nav-text-hover">About</span>
+          </span>
+          <span class="nav-underline"></span>
+        </a>
+      </nav>
 
-    <!-- Header Actions -->
-    <div class="header-actions">
+      <!-- Header actions -->
+      <div class="header-actions">
+        <a href="portal.html" class="btn-register">Submit Data</a>
 
-      <button class="btn-register" onclick="window.location.href='portal.html'">Submit Data</button>
+        <button class="menu-toggle" id="menuToggle" type="button"
+                aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
 
-      <button class="menu-toggle"
-              id="menuToggle"
-              onclick="toggleMobileMenu()"
-              aria-label="Toggle menu"
-              aria-expanded="false"
-              aria-controls="mainNav">
-        <span class="menu-line"></span>
-        <span class="menu-line"></span>
-        <span class="menu-line"></span>
-      </button>
     </div>
+  </header>
 
-  </div>
-</header>
+  <main>
 
-<!-- Hero Section -->
-<section class="uni-hero">
-  <div class="uni-hero-inner"><div class="uni-content">
-    <span class="uni-tag"><i></i>Launching World University Rankings On December 11, 2026</span>
-    <h1 class="uni-title">World University Rankings, <span>Built on Transparent Data</span></h1>
-    <p class="uni-text">TR Rankings provides a transparent, data-driven assessment of universities worldwide. Join us at launch to be among the first to explore the results.</p>
-    <div class="uni-actions">
-      <a href="methodology.html" class="uni-btn primary">Explore Methodology</a>
-      <a href="mailto:admin@trranking.com?subject=Inquiry about TR Rankings" class="uni-btn ghost">Get in Touch</a>
-    </div>
-  </div></div>
-  <div class="uni-countdown"><div class="uni-cd-inner">
-    <div class="uni-cd-label"><b>Countdown to launch</b>11:00 AM IST</div>
-    <div class="uni-cd-boxes">
-      <div class="uni-cd-box"><strong id="days">00</strong><small>Days</small></div>
-      <div class="uni-cd-box"><strong id="hours">00</strong><small>Hours</small></div>
-      <div class="uni-cd-box"><strong id="minutes">00</strong><small>Minutes</small></div>
-      <div class="uni-cd-box"><strong id="seconds">00</strong><small>Seconds</small></div>
-    </div>
-  </div></div>
-</section>
-
-    <!-- Countdown Timer -->
-    <div class="countdown-container">
-      <div class="countdown-label">Launching In</div>
-      <div class="countdown-timer">
-        <div class="countdown-item">
-          <div class="countdown-number" id="days">00</div>
-          <div class="countdown-label-small">Days</div>
-        </div>
-        <div class="countdown-item">
-          <div class="countdown-number" id="hours">00</div>
-          <div class="countdown-label-small">Hours</div>
-        </div>
-        <div class="countdown-item">
-          <div class="countdown-number" id="minutes">00</div>
-          <div class="countdown-label-small">Minutes</div>
-        </div>
-        <div class="countdown-item">
-          <div class="countdown-number" id="seconds">00</div>
-          <div class="countdown-label-small">Seconds</div>
+    <!-- ===== Hero + countdown ===== -->
+    <section class="uni-hero">
+      <div class="uni-hero-inner">
+        <div class="uni-content">
+          <span class="uni-tag"><i></i>Launching World University Rankings On December 11, 2026</span>
+          <h1 class="uni-title">World University Rankings, <span>Built on Transparent Data</span></h1>
+          <p class="uni-text">TR Rankings provides a transparent, data-driven assessment of universities worldwide. Join us at launch to be among the first to explore the results.</p>
+          <div class="uni-actions">
+            <a href="methodology.html" class="uni-btn primary">Explore Methodology</a>
+            <a href="mailto:admin@trranking.com?subject=Inquiry%20about%20TR%20Rankings" class="uni-btn ghost">Get in Touch</a>
+          </div>
         </div>
       </div>
-    </div>
 
-    
+      <div class="uni-countdown">
+        <div class="uni-cd-inner">
+          <div class="uni-cd-label"><b>Countdown to launch</b>11:00 AM IST</div>
+          <div class="uni-cd-boxes">
+            <div class="uni-cd-box"><strong id="days">00</strong><small>Days</small></div>
+            <div class="uni-cd-box"><strong id="hours">00</strong><small>Hours</small></div>
+            <div class="uni-cd-box"><strong id="minutes">00</strong><small>Minutes</small></div>
+            <div class="uni-cd-box"><strong id="seconds">00</strong><small>Seconds</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section class="features-section">
+      <div class="section-header">
+        <h2>Why TR Rankings?</h2>
+        <p>Our comprehensive approach to university evaluation ensures accurate, fair, and actionable insights for students, institutions, and policymakers.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Data-Driven Methodology</h3>
+          <p>Our rankings are built on rigorous quantitative analysis and qualitative assessments from global academic and employer surveys.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>Global Coverage</h3>
+          <p>Evaluate institutions across continents with our comprehensive database covering universities from over 150 countries worldwide.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>Transparent Scoring</h3>
+          <p>Every aspect of our methodology is publicly documented, ensuring complete transparency and reproducibility of our rankings.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h3>Multi-Dimensional Analysis</h3>
+          <p>Assess universities across academic reputation, employability, research impact, internationalization, and sustainability.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🔬</div>
+          <h3>Research Excellence</h3>
+          <p>Evaluate research output, citations, and collaboration networks to identify true centers of academic excellence.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">💼</div>
+          <h3>Employer Insights</h3>
+          <p>Connect academic performance with real-world outcomes through comprehensive employer reputation surveys and graduate success metrics.</p>
+        </article>
+      </div>
+    </section>
+
   </main>
 
-
-  <!-- Features Section -->
-  <section class="features-section">
-    <div class="section-header">
-      <h2>Why TR Rankings?</h2>
-      <p>Our comprehensive approach to university evaluation ensures accurate, fair, and actionable insights for students, institutions, and policymakers.</p>
-    </div>
-
-    <div class="features-grid">
-      <article class="feature-card">
-        <div class="feature-icon">📊</div>
-        <h3>Data-Driven Methodology</h3>
-        <p>Our rankings are built on rigorous quantitative analysis and qualitative assessments from global academic and employer surveys.</p>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon">🌍</div>
-        <h3>Global Coverage</h3>
-        <p>Evaluate institutions across continents with our comprehensive database covering universities from over 150 countries worldwide.</p>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon">🎯</div>
-        <h3>Transparent Scoring</h3>
-        <p>Every aspect of our methodology is publicly documented, ensuring complete transparency and reproducibility of our rankings.</p>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon">📈</div>
-        <h3>Multi-Dimensional Analysis</h3>
-        <p>Assess universities across academic reputation, employability, research impact, internationalization, and sustainability.</p>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon">🔬</div>
-        <h3>Research Excellence</h3>
-        <p>Evaluate research output, citations, and collaboration networks to identify true centers of academic excellence.</p>
-      </article>
-
-      <article class="feature-card">
-        <div class="feature-icon">💼</div>
-        <h3>Employer Insights</h3>
-        <p>Connect academic performance with real-world outcomes through comprehensive employer reputation surveys and graduate success metrics.</p>
-      </article>
-    </div>
-  </section>
-
-  
-
-  <!-- Footer -->
+  <!-- ===== Footer ===== -->
   <footer class="site-footer">
     <div class="footer-content">
       <div class="footer-section">
@@ -174,12 +145,11 @@
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="methodology.html">Methodology</a></li>
-          <li><a href="rankings.html">Rankings</a></li>
+          <li><a href="about.html">About Us</a></li>
           <li><a href="mailto:admin@trranking.com">Contact Us</a></li>
-          <li><a href="#">About Us</a></li>
-          <li><a href="#">Media Centre</a></li>
         </ul>
       </div>
+
       <div class="footer-section">
         <h4>Resources</h4>
         <ul class="footer-links">
@@ -187,573 +157,60 @@
           <li><a href="#">Data Sources</a></li>
           <li><a href="#">Research</a></li>
           <li><a href="#">News</a></li>
-          <li><a href="#">Publications</a></li>
         </ul>
       </div>
-      <div class="footer-section">
-        <h4>Partners</h4>
-        <ul class="footer-links">
-          <li><a href="#">Partner With Us</a></li>
-          <li><a href="#">Institutional Partners</a></li>
-          <li><a href="#">Data Providers</a></li>
-          <li><a href="#">Global Network</a></li>
-        </ul>
-      </div>
+
       <div class="footer-section">
         <h4>Legal</h4>
         <ul class="footer-links">
-          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
           <li><a href="#">Privacy Policy</a></li>
           <li><a href="#">Cookie Policy</a></li>
           <li><a href="#">Accessibility Statement</a></li>
         </ul>
       </div>
     </div>
+
     <div class="footer-bottom">
-      <p>Copyright © 2026 TR Rankings - World University Rankings. All rights reserved.</p>
+      <p>Copyright &copy; 2026 TR Rankings - World University Rankings. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- University Data Submission Modal -->
-  <div id="datahubModal" class="modal">
-    <div class="modal-content">
-      <span class="modal-close" onclick="closeModal('datahubModal')">&times;</span>
-      <h2 class="modal-title">Submit University Data</h2>
-      <p class="modal-subtitle">Your data will be sent to admin@trranking.com</p>
-      <form id="universityDataForm" onsubmit="submitUniversityData(event)">
-        <div class="form-group">
-          <label class="form-label">University Name *</label>
-          <input type="text" class="form-input" name="universityName" required placeholder="Enter university name">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Contact Email *</label>
-          <input type="email" class="form-input" name="contactEmail" required placeholder="Enter your email">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Country *</label>
-          <input type="text" class="form-input" name="country" required placeholder="Enter country">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Data Category</label>
-          <select class="form-select" name="dataCategory">
-            <option value="research">Research Output</option>
-            <option value="teaching">Teaching Quality</option>
-            <option value="citations">Citations</option>
-            <option value="international">International Outlook</option>
-            <option value="industry">Industry Income</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Description / Additional Information</label>
-          <textarea class="form-textarea" name="description" placeholder="Describe the data you're submitting..."></textarea>
-        </div>
-        <button type="submit" class="form-submit">Submit Data</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Contact Form Modal -->
-  <div id="contactModal" class="modal">
-    <div class="modal-content">
-      <span class="modal-close" onclick="closeModal('contactModal')">&times;</span>
-      <h2 class="modal-title">Contact Us</h2>
-      <p class="modal-subtitle">Your message will be sent to admin@trranking.com</p>
-      <form id="contactForm" onsubmit="submitContactForm(event)">
-        <div class="form-group">
-          <label class="form-label">Your Name *</label>
-          <input type="text" class="form-input" name="name" required placeholder="Enter your name">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Email Address *</label>
-          <input type="email" class="form-input" name="email" required placeholder="Enter your email">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Subject *</label>
-          <input type="text" class="form-input" name="subject" required placeholder="Enter subject">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Message *</label>
-          <textarea class="form-textarea" name="message" required placeholder="Enter your message..."></textarea>
-        </div>
-        <button type="submit" class="form-submit">Send Message</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Admin Login Modal -->
-  <div id="adminModal" class="modal">
-    <div class="modal-content">
-      <span class="modal-close" onclick="closeModal('adminModal')">&times;</span>
-      <h2 class="modal-title">Admin Login</h2>
-      <p class="modal-subtitle">Access will redirect to Zoho Mail for admin@trranking.com</p>
-      <form id="adminLoginForm" onsubmit="submitAdminLogin(event)">
-        <div class="form-group">
-          <label class="form-label">Email</label>
-          <input type="email" class="form-input" name="email" value="admin@trranking.com" readonly>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Password</label>
-          <input type="password" class="form-input" name="password" placeholder="Enter your password">
-        </div>
-        <button type="submit" class="form-submit">Login to Zoho Mail</button>
-      </form>
-    </div>
-  </div>
-
   <script>
-    // Mobile menu toggle
-    function toggleMobileMenu() {
-      const navMenu = document.querySelector('.main-nav');
-      navMenu.classList.toggle('show');
-    }
+    // ----- Mobile menu -----
+    var menuToggle = document.getElementById('menuToggle');
+    var mainNav = document.getElementById('mainNav');
 
-    // Modal functions
-    function openModal(modalId) {
-      document.getElementById(modalId).classList.add('show');
-      document.body.style.overflow = 'hidden';
-    }
+    menuToggle.addEventListener('click', function () {
+      var open = mainNav.classList.toggle('show');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
 
-    function closeModal(modalId) {
-      document.getElementById(modalId).classList.remove('show');
-      document.body.style.overflow = 'auto';
-    }
+    // ----- Launch countdown: December 11, 2026, 11:00 AM IST -----
+    var launchDate = new Date('2026-12-11T11:00:00+05:30').getTime();
+    var parts = {
+      days: document.getElementById('days'),
+      hours: document.getElementById('hours'),
+      minutes: document.getElementById('minutes'),
+      seconds: document.getElementById('seconds')
+    };
 
-    // Close modal when clicking outside
-    window.onclick = function(event) {
-      if (event.target.classList.contains('modal')) {
-        event.target.classList.remove('show');
-        document.body.style.overflow = 'auto';
-      }
-    }
+    function pad(n) { return String(n).padStart(2, '0'); }
 
-    
-    // Open DataHub modal
-    function openDataHub() {
-      openModal('datahubModal');
-    }
-
-    // Open Contact modal
-    function openContact() {
-      openModal('contactModal');
-    }
-
-    // Open Admin Login modal
-    function openAdminLogin() {
-      openModal('adminModal');
-    }
-
-    // Submit University Data form
-    function submitUniversityData(event) {
-      event.preventDefault();
-      const form = event.target;
-      const formData = new FormData(form);
-
-      const universityName = formData.get('universityName');
-      const contactEmail = formData.get('contactEmail');
-      const country = formData.get('country');
-      const dataCategory = formData.get('dataCategory');
-      const description = formData.get('description');
-
-      const subject = encodeURIComponent(`University Data Submission - ${universityName}`);
-      const body = encodeURIComponent(
-        `University Name: ${universityName}\n` +
-        `Contact Email: ${contactEmail}\n` +
-        `Country: ${country}\n` +
-        `Data Category: ${dataCategory}\n\n` +
-        `Description:\n${description}`
-      );
-
-      window.location.href = `mailto:admin@trranking.com?subject=${subject}&body=${body}`;
-      closeModal('datahubModal');
-      form.reset();
-    }
-
-    // Submit Contact form
-    function submitContactForm(event) {
-      event.preventDefault();
-      const form = event.target;
-      const formData = new FormData(form);
-
-      const name = formData.get('name');
-      const email = formData.get('email');
-      const subject = formData.get('subject');
-      const message = formData.get('message');
-
-      const mailSubject = encodeURIComponent(`Contact Form: ${subject}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\n` +
-        `Email: ${email}\n\n` +
-        `Message:\n${message}`
-      );
-
-      window.location.href = `mailto:admin@trranking.com?subject=${mailSubject}&body=${body}`;
-      closeModal('contactModal');
-      form.reset();
-    }
-
-    // Submit Admin Login form - redirects to Zoho Mail
-    function submitAdminLogin(event) {
-      event.preventDefault();
-      closeModal('adminModal');
-      window.open('https://mail.zoho.com', '_blank');
-    }
-
-    // Set launch date - December 11, 2026 at 11:00 AM
-    const launchDate = new Date('2026-12-11T11:00:00+05:30').getTime();
-
-    // Countdown Timer
     function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = launchDate - now;
+      var distance = Math.max(0, launchDate - Date.now());
 
-      if (distance < 0) {
-        document.getElementById('days').textContent = '00';
-        document.getElementById('hours').textContent = '00';
-        document.getElementById('minutes').textContent = '00';
-        document.getElementById('seconds').textContent = '00';
-        return;
-      }
+      parts.days.textContent    = pad(Math.floor(distance / 86400000));
+      parts.hours.textContent   = pad(Math.floor(distance % 86400000 / 3600000));
+      parts.minutes.textContent = pad(Math.floor(distance % 3600000 / 60000));
+      parts.seconds.textContent = pad(Math.floor(distance % 60000 / 1000));
 
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      document.getElementById('days').textContent = days.toString().padStart(2, '0');
-      document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
-      document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
-      document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+      if (distance === 0) clearInterval(timer);
     }
 
-    // Update countdown every second
     updateCountdown();
-    setInterval(updateCountdown, 1000);
+    var timer = setInterval(updateCountdown, 1000);
   </script>
 
-  <style>
-    /* Modal Styles */
-    .modal {
-      display: none;
-      position: fixed;
-      z-index: 2000;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(5px);
-    }
-
-    .modal.show {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-content {
-      background: #ffffff;
-      padding: 40px;
-      border-radius: 20px;
-      max-width: 600px;
-      width: 90%;
-      max-height: 90vh;
-      overflow-y: auto;
-      border: 1px solid #e5e5e5;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 20px;
-      right: 25px;
-      font-size: 28px;
-      font-weight: bold;
-      color: #666;
-      cursor: pointer;
-      transition: color 0.3s;
-    }
-
-    .modal-close:hover {
-      color: #1a1a1a;
-    }
-
-    .modal-title {
-      font-size: 28px;
-      font-weight: bold;
-      margin-bottom: 10px;
-      text-align: center;
-      color: #1a1a1a;
-    }
-
-    .modal-subtitle {
-      font-size: 14px;
-      color: #666;
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    .form-label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 14px;
-      font-weight: 500;
-      color: #333;
-    }
-
-    .form-input,
-    .form-textarea,
-    .form-select {
-      width: 100%;
-      padding: 12px 15px;
-      background: #f8f9fa;
-      border: 1px solid #e5e5e5;
-      border-radius: 10px;
-      color: #1a1a1a;
-      font-size: 14px;
-      transition: all 0.3s;
-    }
-
-    .form-input:focus,
-    .form-textarea:focus,
-    .form-select:focus {
-      outline: none;
-      border-color: #2563eb;
-      background: #ffffff;
-    }
-
-    .form-textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
-
-    .form-submit {
-      width: 100%;
-      padding: 15px;
-      background: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.3s;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-    }
-
-    .form-submit:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
-    }
-
-    /* Stats Section */
-    .stats-section {
-      background: #ffffff;
-      padding: 80px 24px;
-      border-top: 1px solid #e5e5e5;
-      border-bottom: 1px solid #e5e5e5;
-    }
-
-    .stats-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 40px;
-      text-align: center;
-    }
-
-    .stat-item {
-      padding: 20px;
-    }
-
-    .stat-number {
-      font-size: 48px;
-      font-weight: 800;
-      color: #2563eb;
-      margin-bottom: 8px;
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 16px;
-      color: #666;
-      font-weight: 500;
-    }
-
-    /* Features Section */
-    .features-section {
-      background: #f8f9fa;
-      padding: 100px 24px;
-    }
-
-    .section-header {
-      max-width: 800px;
-      margin: 0 auto 60px;
-      text-align: center;
-    }
-
-    .section-header h2 {
-      font-size: 36px;
-      font-weight: 800;
-      color: #1a1a1a;
-      margin-bottom: 16px;
-    }
-
-    .section-header p {
-      font-size: 18px;
-      color: #666;
-      line-height: 1.6;
-    }
-
-    /* Methodology Preview */
-    .methodology-preview {
-      background: #ffffff;
-      padding: 100px 24px;
-    }
-
-    .methodology-content {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .methodology-text {
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .methodology-text h2 {
-      font-size: 36px;
-      font-weight: 800;
-      color: #1a1a1a;
-      margin-bottom: 20px;
-    }
-
-    .methodology-text p {
-      font-size: 18px;
-      color: #666;
-      line-height: 1.6;
-      margin-bottom: 40px;
-    }
-
-    .indicators-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-bottom: 40px;
-    }
-
-    .indicator-item {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      padding: 16px 20px;
-      background: #f8f9fa;
-      border-radius: 12px;
-      border: 1px solid #e5e5e5;
-    }
-
-    .indicator-weight {
-      font-size: 24px;
-      font-weight: 800;
-      color: #2563eb;
-      min-width: 60px;
-    }
-
-    .indicator-name {
-      font-size: 16px;
-      font-weight: 600;
-      color: #1a1a1a;
-    }
-
-    /* CTA Section */
-    .cta-section {
-      background: #2563eb;
-      padding: 100px 24px;
-      text-align: center;
-    }
-
-    .cta-content {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .cta-content h2 {
-      font-size: 36px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 20px;
-    }
-
-    .cta-content p {
-      font-size: 18px;
-      color: #e3f2fd;
-      line-height: 1.6;
-      margin-bottom: 40px;
-    }
-
-    .cta-buttons {
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .cta-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 32px;
-      background: transparent;
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .cta-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .stats-container {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .indicators-list {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .stats-container {
-        grid-template-columns: 1fr;
-      }
-
-      .section-header h2,
-      .methodology-text h2,
-      .cta-content h2 {
-        font-size: 28px;
-      }
-
-      .stat-number {
-        font-size: 36px;
-      }
-
-      .cta-buttons {
-        flex-direction: column;
-      }
-    }
-  </style>
 </body>
 </html>
