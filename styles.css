@@ -56,39 +56,39 @@ img { max-width: 100%; }
 }
 
 /* Logo + brand name */
+
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
   color: var(--navy);
+  text-decoration: none;
 }
 
 .brand-logo {
-  width: 60px;
-  height: 60px;
+  width: 65px;
+  height: 65px;
   display: flex;
   align-items: center;
   justify-content: center;
-  object-fit: contain;
-  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
   position: relative;
-  overflow: hidden;
-  transition: all 0.3s ease;
+  overflow: visible;
+  transition: transform 0.3s ease;
 }
 
-.brand-logo::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-  transform: rotate(45deg);
-  animation: shine 3s infinite;
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.brand:hover .brand-logo {
+  transform: scale(1.05);
 }
 
 @keyframes shine {
