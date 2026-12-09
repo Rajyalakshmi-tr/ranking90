@@ -1052,3 +1052,16 @@ background:rgba(255,255,255,.12)
     transition:none!important
   }
 }
+
+.brand-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+}
+
+.footer .brand-logo {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
