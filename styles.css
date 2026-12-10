@@ -1099,3 +1099,61 @@ background:rgba(255,255,255,.12)
     text-align: center;
   }
 }
+
+
+/* Methodology percentage weightages */
+
+.weight {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 7px 13px;
+    background: #f5f1e9;
+    color: #a98553;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.methodology-total {
+    max-width: 1120px;
+    margin: 25px auto 0;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #102b4e;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.methodology-total strong {
+    color: #e2c99f;
+    font-size: 22px;
+}
+
+@media (max-width: 480px) {
+    .methodology-total {
+        padding: 16px;
+        font-size: 11px;
+    }
+}
+
+
+.statement-image {
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+.statement-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .statement-image {
+        margin-bottom: 25px;
+    }
+}
