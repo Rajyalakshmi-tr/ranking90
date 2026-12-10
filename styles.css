@@ -1140,56 +1140,46 @@ background:rgba(255,255,255,.12)
 }
 
 
-
-/* Equal alignment: Purpose image and text */
-
-.statement {
-    display: grid !important;
-    grid-template-columns: 42% 58%;
-    align-items: stretch;
-    gap: 40px;
+/* Purpose section: image height always equals text height */
+section.statement {
+  display: grid !important;
+  grid-template-columns: 42% 58% !important;
+  align-items: stretch !important;
+  gap: 40px;
 }
 
-.statement-image {
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    align-self: stretch;
-    overflow: hidden;
+section.statement .statement-image {
+  position: relative;
+  min-width: 0;
+  min-height: 300px;
+  overflow: hidden;
 }
 
-.statement-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 300px;
-    object-fit: cover;
-    object-position: center;
+section.statement .statement-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
-.statement-copy {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 0;
+section.statement .statement-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
 }
 
-/* Mobile layout */
-
+/* Mobile */
 @media (max-width: 768px) {
-    .statement {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .statement-image {
-        height: auto;
-    }
-
-    .statement-image img {
-        height: auto;
-        min-height: 0;
-        object-fit: contain;
-    }
+  section.statement {
+    grid-template-columns: 1fr !important;
+    gap: 25px;
+  }
+  section.statement .statement-image {
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+  }
 }
 
