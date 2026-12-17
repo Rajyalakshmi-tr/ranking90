@@ -28,7 +28,7 @@ CREATE TABLE users (
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
--- Create data_submissions table
+-- Create data_submissions table (for institutional data)
 CREATE TABLE data_submissions (
   id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
   institution_id UUID REFERENCES institutions(id) ON DELETE CASCADE,
@@ -46,6 +46,18 @@ CREATE TABLE data_submissions (
   submitted_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   reviewed_at TIMESTAMP WITH TIME ZONE,
   reviewed_by UUID REFERENCES users(id)
+);
+
+-- Create visitor_submissions table (for students and visitors)
+CREATE TABLE visitor_submissions (
+  id UUID DEFAULT uuid_generate_v4() PRIMARY KEY,
+  visitor_type TEXT NOT NULL CHECK (visitor_type IN ('student', 'visitor')),
+  full_name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  institution_name TEXT NOT NULL,
+  notes TEXT,
+  submitted_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  auth_user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL
 );
 
 -- Create contacts table
@@ -178,6 +190,19 @@ CREATE POLICY "Users can update their institution's settings"
     institution_id IN (
       SELECT institution_id FROM users WHERE email = auth.email()
     )
+  );
+
+-- RLS Policies for visitor_submissions
+CREATE POLICY "Anyone can insert visitor submissions"
+  ON visitor_submissions
+  FOR INSERT
+  WITH CHECK (true);
+
+CREATE POLICY "Users can view their own visitor submissions"
+  ON visitor_submissions
+  FOR SELECT
+  USING (
+    auth_user_id = auth.uid()
   );
 
 -- Create indexes for better performance
