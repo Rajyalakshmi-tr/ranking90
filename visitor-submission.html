@@ -190,6 +190,61 @@
       margin: 0 0 16px;
     }
 
+    /* Access Request Modal */
+    .access-request-modal {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background: var(--ivory);
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    .access-request-modal.active {
+      display: block;
+    }
+
+    .access-request-modal h3 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--navy);
+      margin: 0 0 12px;
+    }
+
+    .access-request-modal p {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .fallback-note {
+      margin-top: 16px;
+      padding: 12px;
+      background: var(--ivory);
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .fallback-note a {
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .fallback-note a:hover {
+      text-decoration: underline;
+    }
+
+    .fallback-note code {
+      background: white;
+      padding: 2px 4px;
+      border-radius: 3px;
+      font-family: monospace;
+      font-size: 10px;
+    }
+
     /* Login Section */
     .login-section {
       background: white;
@@ -500,7 +555,53 @@
 
           <div class="login-actions">
             <a class="forgot-password-link" id="forgotPasswordBtn">Forgot Password?</a>
-            <a href="mailto:admin@trranking.com?subject=Request%20a%20Login%20-%20trrankings.com&body=Please%20issue%20login%20credentials%20for%20the%20TR%20Rankings%20Data%20Submission%20Portal.%0A%0ANote%3A%20Credentials%20are%20issued%20only%20after%20admin%20approval.%0A%0AName%3A%20%5BYour%20Name%5D%0AInstitution%3A%20%5BYour%20Institution%5D%0ARole%3A%20Student%20%2F%20University%20Visitor%0A%0AThank%20you." class="request-login-link">Request a Login</a>
+            <a class="request-login-link" id="requestLoginBtn">Request a Login</a>
+          </div>
+
+          <!-- Password Reset Modal -->
+          <div class="password-reset-modal" id="passwordResetModal">
+            <h3>Reset Password</h3>
+            <p>Enter your email address and we'll send you a password reset link.</p>
+            <div class="form-group">
+              <label for="resetEmail">Email Address</label>
+              <input type="email" id="resetEmail" name="reset_email" required placeholder="your.email@example.com">
+            </div>
+            <button type="button" class="login-btn" id="resetPasswordBtn" style="margin-top: 12px; width: 100%;">Send Reset Link</button>
+            <button type="button" class="login-btn" id="cancelResetBtn" style="margin-top: 8px; width: 100%; background: white; color: var(--navy); border: 1px solid var(--line);">Cancel</button>
+            <div class="message" id="resetMessage"></div>
+          </div>
+
+          <!-- Access Request Modal -->
+          <div class="access-request-modal" id="accessRequestModal">
+            <h3>Request Access</h3>
+            <p>Fill in your details to request login credentials. Credentials are issued only after admin approval.</p>
+            <div class="form-group">
+              <label for="requestName">Full Name *</label>
+              <input type="text" id="requestName" name="request_name" required placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+              <label for="requestEmail">Email Address *</label>
+              <input type="email" id="requestEmail" name="request_email" required placeholder="your.email@example.com">
+            </div>
+            <div class="form-group">
+              <label for="requestInstitution">Institution *</label>
+              <input type="text" id="requestInstitution" name="request_institution" required placeholder="Enter your institution name">
+            </div>
+            <div class="form-group">
+              <label for="requestRole">Role *</label>
+              <select id="requestRole" name="request_role" required>
+                <option value="">Select Role</option>
+                <option value="student">Student</option>
+                <option value="visitor">University Visitor</option>
+              </select>
+            </div>
+            <button type="button" class="login-btn" id="submitRequestBtn" style="margin-top: 12px; width: 100%;">Submit Request</button>
+            <button type="button" class="login-btn" id="cancelRequestBtn" style="margin-top: 8px; width: 100%; background: white; color: var(--navy); border: 1px solid var(--line);">Cancel</button>
+            <div class="message" id="requestMessage"></div>
+            <div class="fallback-note" style="margin-top: 16px; padding: 12px; background: var(--ivory); border-radius: 6px; font-size: 11px; color: var(--muted); line-height: 1.5;">
+              <strong>Note:</strong> If the form doesn't work, email <a href="mailto:admin@trranking.com" style="color: var(--navy);">admin@trranking.com</a> directly with your request details.<br><br>
+              <strong>Admin Notification:</strong> Configure a Supabase Edge Function or Webhook to trigger on INSERT to <code>access_requests</code> table. This will automatically notify admin@trranking.com when new access requests are submitted.
+            </div>
           </div>
 
           <!-- Password Reset Modal -->
@@ -606,6 +707,11 @@
     const cancelResetBtn = document.getElementById('cancelResetBtn');
     const resetEmail = document.getElementById('resetEmail');
     const resetMessage = document.getElementById('resetMessage');
+    const requestLoginBtn = document.getElementById('requestLoginBtn');
+    const accessRequestModal = document.getElementById('accessRequestModal');
+    const submitRequestBtn = document.getElementById('submitRequestBtn');
+    const cancelRequestBtn = document.getElementById('cancelRequestBtn');
+    const requestMessage = document.getElementById('requestMessage');
 
     // Show message helper
     function showMessage(element, type, text) {
@@ -731,6 +837,80 @@
       } finally {
         resetPasswordBtn.disabled = false;
         resetPasswordBtn.textContent = 'Send Reset Link';
+      }
+    });
+
+    // Handle request login button
+    requestLoginBtn.addEventListener('click', () => {
+      accessRequestModal.classList.add('active');
+      document.getElementById('requestEmail').value = document.getElementById('loginEmail').value;
+    });
+
+    // Handle cancel request button
+    cancelRequestBtn.addEventListener('click', () => {
+      accessRequestModal.classList.remove('active');
+      requestMessage.classList.remove('show');
+      // Clear form
+      document.getElementById('requestName').value = '';
+      document.getElementById('requestEmail').value = '';
+      document.getElementById('requestInstitution').value = '';
+      document.getElementById('requestRole').value = '';
+    });
+
+    // Handle access request submission
+    submitRequestBtn.addEventListener('click', async () => {
+      const name = document.getElementById('requestName').value;
+      const email = document.getElementById('requestEmail').value;
+      const institution = document.getElementById('requestInstitution').value;
+      const role = document.getElementById('requestRole').value;
+
+      // Validation
+      if (!name || !email || !institution || !role) {
+        showMessage(requestMessage, 'error', 'Please fill in all required fields');
+        return;
+      }
+
+      if (!supabase) {
+        showMessage(requestMessage, 'error', 'Supabase client not initialized. Please configure credentials.');
+        return;
+      }
+
+      submitRequestBtn.disabled = true;
+      submitRequestBtn.textContent = 'Submitting...';
+      showMessage(requestMessage, 'info', 'Submitting your request...');
+
+      try {
+        const { data, error } = await supabase
+          .from('access_requests')
+          .insert({
+            name: name,
+            email: email,
+            institution: institution,
+            role: role,
+            status: 'pending',
+          })
+          .select()
+          .single();
+
+        if (error) throw error;
+
+        showMessage(requestMessage, 'success', 'Access request submitted successfully! We will review your request and contact you.');
+        
+        // Clear form and close modal after delay
+        setTimeout(() => {
+          accessRequestModal.classList.remove('active');
+          requestMessage.classList.remove('show');
+          document.getElementById('requestName').value = '';
+          document.getElementById('requestEmail').value = '';
+          document.getElementById('requestInstitution').value = '';
+          document.getElementById('requestRole').value = '';
+        }, 3000);
+      } catch (error) {
+        console.error('Access request error:', error);
+        showMessage(requestMessage, 'error', `Failed to submit request: ${error.message}`);
+      } finally {
+        submitRequestBtn.disabled = false;
+        submitRequestBtn.textContent = 'Submit Request';
       }
     });
 
