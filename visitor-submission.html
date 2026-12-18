@@ -106,25 +106,24 @@
       box-shadow: 0 4px 20px rgba(16,43,78,0.08);
     }
 
-    .tab-row {
+    .top-action-row {
       display: flex;
-      gap: 10px;
-      margin-bottom: 22px;
-      border-bottom: 1px solid rgba(16,43,78,0.12);
-      padding-bottom: 12px;
+      justify-content: flex-end;
+      margin-bottom: 18px;
     }
 
-    .tab-btn {
-      padding: 10px 18px;
+    .btn-request-top {
+      padding: 9px 16px;
       border: 1px solid var(--navy);
       background: transparent;
       color: var(--navy);
       border-radius: 8px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .tab-btn.active {
+    .btn-request-top.active {
       background: var(--navy);
       color: white;
     }
@@ -229,13 +228,12 @@
 
     <main class="submission-content">
       <h1 class="submission-title">Data Submission Portal</h1>
-      <p class="submission-subtitle">Sign in with approved credentials to submit university data, or request access below.</p>
+      <p class="submission-subtitle">Enter your email and password to login, or click Request Access.</p>
 
       <div class="portal-card">
         <div id="authSection">
-          <div class="tab-row">
-            <button type="button" id="tabLogin" class="tab-btn active">Login</button>
-            <button type="button" id="tabRequest" class="tab-btn">Request Access</button>
+          <div class="top-action-row">
+            <button type="button" id="toggleRequestBtn" class="btn-request-top">Request Access</button>
           </div>
 
           <form id="loginForm">
@@ -247,7 +245,7 @@
               <label for="loginPassword">Password</label>
               <input type="password" id="loginPassword" required placeholder="Enter password">
             </div>
-            <button type="submit" class="btn-primary">Sign In</button>
+            <button type="submit" class="btn-primary">Login</button>
           </form>
 
           <form id="requestForm" class="hidden">
@@ -324,13 +322,14 @@
     const statusMsg = document.getElementById('statusMsg');
     const authSection = document.getElementById('authSection');
     const submissionFormSection = document.getElementById('submissionFormSection');
-    const tabLogin = document.getElementById('tabLogin');
-    const tabRequest = document.getElementById('tabRequest');
+    const toggleRequestBtn = document.getElementById('toggleRequestBtn');
     const loginForm = document.getElementById('loginForm');
     const requestForm = document.getElementById('requestForm');
     const dataSubmissionForm = document.getElementById('dataSubmissionForm');
     const userEmailLabel = document.getElementById('userEmailLabel');
     const logoutBtn = document.getElementById('logoutBtn');
+
+    let showingRequestForm = false;
 
     function showStatus(text, isError = false) {
       statusMsg.textContent = text;
@@ -339,29 +338,29 @@
 
     function isConfigReady() {
       return SUPABASE_URL.startsWith('https://') &&
+        Boolean(SUPABASE_ANON_KEY) &&
         !SUPABASE_ANON_KEY.includes('PASTE_SUPABASE_ANON_KEY_HERE') &&
         Boolean(window.supabase);
     }
 
     const sb = isConfigReady()
-      ? window.supabase.createClient('SUPABASE_URL', 'SUPABASE_ANON_KEY')
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
       : null;
 
-    function setTab(mode) {
-      const isLogin = mode === 'login';
-      tabLogin.classList.toggle('active', isLogin);
-      tabRequest.classList.toggle('active', !isLogin);
-      loginForm.classList.toggle('hidden', !isLogin);
-      requestForm.classList.toggle('hidden', isLogin);
+    function setRequestMode(openRequest) {
+      showingRequestForm = openRequest;
+      loginForm.classList.toggle('hidden', openRequest);
+      requestForm.classList.toggle('hidden', !openRequest);
+      toggleRequestBtn.classList.toggle('active', openRequest);
+      toggleRequestBtn.textContent = openRequest ? 'Back to Login' : 'Request Access';
       statusMsg.className = 'status-msg';
     }
 
-    tabLogin.addEventListener('click', () => setTab('login'));
-    tabRequest.addEventListener('click', () => setTab('request'));
+    toggleRequestBtn.addEventListener('click', () => setRequestMode(!showingRequestForm));
 
     async function syncSession() {
       if (!sb) {
-        showStatus('Add your supabase publishable key in SUPABASE_ANON_KEY', true);
+        showStatus('Supabase configuration is missing.', true);
         return;
       }
       const { data: { session } } = await sb.auth.getSession();
@@ -377,7 +376,7 @@
 
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!sb) return showStatus('Supabase anon key is missing.', true);
+      if (!sb) return showStatus('Supabase configuration is missing.', true);
 
       const email = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPassword').value;
@@ -386,14 +385,14 @@
       if (error) {
         showStatus(error.message || 'Login failed.', true);
       } else {
-        showStatus('Signed in successfully.');
+        showStatus('Logged in successfully.');
         await syncSession();
       }
     });
 
     requestForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!sb) return showStatus('Supabase anon key is missing.', true);
+      if (!sb) return showStatus('Supabase configuration is missing.', true);
 
       const payload = {
         name: document.getElementById('reqName').value.trim(),
@@ -413,10 +412,10 @@
 
     dataSubmissionForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!sb) return showStatus('Supabase anon key is missing.', true);
+      if (!sb) return showStatus('Supabase configuration is missing.', true);
 
       const { data: { user } } = await sb.auth.getUser();
-      if (!user) return showStatus('Please sign in first.', true);
+      if (!user) return showStatus('Please login first.', true);
 
       const payload = {
         visitor_type: document.getElementById('visitorType').value,
@@ -440,7 +439,8 @@
       if (!sb) return;
       await sb.auth.signOut();
       await syncSession();
-      showStatus('Signed out.');
+      setRequestMode(false);
+      showStatus('Logged out.');
     });
 
     syncSession();
