@@ -340,11 +340,11 @@
     function isConfigReady() {
       return SUPABASE_URL.startsWith('https://') &&
         !SUPABASE_ANON_KEY.includes('PASTE_SUPABASE_ANON_KEY_HERE') &&
-        window.supabase;
+        Boolean(window.supabase);
     }
 
     const sb = isConfigReady()
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      ? window.supabase.createClient('SUPABASE_URL', 'SUPABASE_ANON_KEY')
       : null;
 
     function setTab(mode) {
@@ -361,7 +361,7 @@
 
     async function syncSession() {
       if (!sb) {
-        showStatus('Add your Supabase anon / public key in SUPABASE_ANON_KEY before testing login.', true);
+        showStatus('Add your supabase publishable key in SUPABASE_ANON_KEY', true);
         return;
       }
       const { data: { session } } = await sb.auth.getSession();
