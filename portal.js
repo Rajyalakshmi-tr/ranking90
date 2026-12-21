@@ -51,7 +51,9 @@
   // ============================================
   // DOM ELEMENTS
   // ============================================
+  const userNameEl = document.getElementById('userName');
   const userEmailEl = document.getElementById('userEmail');
+  const userChipEl = document.getElementById('userChip');
   const signOutBtn = document.getElementById('signOutBtn');
   const startSubmissionBtn = document.getElementById('startSubmissionBtn');
   const guidelinesBtn = document.getElementById('guidelinesBtn');
@@ -63,7 +65,6 @@
   const submitBtn = document.getElementById('submitBtn');
   const progressFill = document.getElementById('progressFill');
   const progressText = document.getElementById('progressText');
-  const sidebarToggle = document.querySelector('.sidebar-toggle');
   const uploadDropzone = document.getElementById('uploadDropzone');
   const fileInput = document.getElementById('fileInput');
   const uploadList = document.getElementById('uploadList');
@@ -73,12 +74,21 @@
   // ============================================
   async function init() {
     userId = await getUserId();
-    
-    // Update user email display
+
+    // Update user name display
     if (currentUser?.email) {
-      userEmailEl.textContent = currentUser.email;
+      // Extract initials from email for avatar
+      const emailParts = currentUser.email.split('@')[0].split('.');
+      const initials = emailParts.map(part => part.charAt(0).toUpperCase()).join('').substring(0, 2);
+      if (userNameEl) userNameEl.textContent = currentUser.email.split('@')[0];
+      if (userEmailEl) userEmailEl.textContent = currentUser.email;
+      const avatarEl = document.querySelector('.user-avatar');
+      if (avatarEl) avatarEl.textContent = initials || 'GU';
     } else {
-      userEmailEl.textContent = 'guest@demo.local';
+      if (userNameEl) userNameEl.textContent = 'Guest User';
+      if (userEmailEl) userEmailEl.textContent = 'guest@demo.local';
+      const avatarEl = document.querySelector('.user-avatar');
+      if (avatarEl) avatarEl.textContent = 'GU';
     }
 
     // Load saved draft
@@ -96,26 +106,6 @@
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
-
-    // Sidebar navigation
-    document.querySelectorAll('.sidebar-link:not(.disabled)').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        handleNavigation(link.dataset.section);
-      });
-    });
-
-    // Sidebar toggle
-    if (sidebarToggle) {
-      sidebarToggle.addEventListener('click', () => {
-        const isExpanded = sidebarToggle.getAttribute('aria-expanded') === 'true';
-        sidebarToggle.setAttribute('aria-expanded', !isExpanded);
-        const submenu = document.getElementById('statistics-menu');
-        if (submenu) {
-          submenu.style.display = isExpanded ? 'none' : 'block';
-        }
-      });
-    }
 
     // Start submission
     if (startSubmissionBtn) {
@@ -169,12 +159,12 @@
       uploadDropzone.addEventListener('click', () => fileInput.click());
       uploadDropzone.addEventListener('dragover', (e) => {
         e.preventDefault();
-        uploadDropzone.style.borderColor = 'var(--navy)';
-        uploadDropzone.style.background = 'var(--pale)';
+        uploadDropzone.style.borderColor = 'var(--accent-teal)';
+        uploadDropzone.style.background = 'var(--accent-teal-light)';
       });
       uploadDropzone.addEventListener('dragleave', () => {
-        uploadDropzone.style.borderColor = 'var(--line)';
-        uploadDropzone.style.background = 'white';
+        uploadDropzone.style.borderColor = 'var(--border-subtle)';
+        uploadDropzone.style.background = 'var(--bg-light)';
       });
       uploadDropzone.addEventListener('drop', handleFileDrop);
       fileInput.addEventListener('change', handleFileSelect);
@@ -194,21 +184,6 @@
     document.querySelectorAll('.tab-panel').forEach(panel => {
       panel.classList.toggle('active', panel.id === `panel-${tabId}`);
     });
-  }
-
-  // ============================================
-  // NAVIGATION
-  // ============================================
-  function handleNavigation(section) {
-    // Update active state
-    document.querySelectorAll('.sidebar-link').forEach(link => {
-      link.classList.toggle('active', link.dataset.section === section);
-    });
-
-    // For demo, just show alerts for other sections
-    if (section !== 'data-submission') {
-      alert(`${section.charAt(0).toUpperCase() + section.slice(1)} section is not yet implemented.`);
-    }
   }
 
   // ============================================
@@ -335,9 +310,9 @@
   // ============================================
   function handleFileDrop(e) {
     e.preventDefault();
-    uploadDropzone.style.borderColor = 'var(--line)';
-    uploadDropzone.style.background = 'white';
-    
+    uploadDropzone.style.borderColor = 'var(--border-subtle)';
+    uploadDropzone.style.background = 'var(--bg-light)';
+
     const files = e.dataTransfer.files;
     handleFiles(files);
   }

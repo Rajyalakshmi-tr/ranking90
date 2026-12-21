@@ -3,121 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102b4e">
+  <meta name="theme-color" content="#0D9488">
   <meta name="description" content="TR Global Rankings Institution Portal — Data submission and management for participating universities.">
-  <title>Portal | TR Rankings</title>
+  <title>Portal | TR Global Rankings</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="portal-body">
-  <div class="portal-layout">
-    <!-- Fixed Left Sidebar -->
-    <aside class="portal-sidebar">
-      <div class="sidebar-header">
-        <div class="sidebar-brand">
-          <span class="sidebar-monogram">TR</span>
-          <div class="sidebar-brand-text">
-            <strong>TR RANKINGS</strong>
-            <small>INSTITUTION PORTAL</small>
-          </div>
+  <!-- Minimal Top Header -->
+  <header class="portal-header">
+    <div class="header-left">
+      <div class="brand">
+        <span class="brand-text">TR Global Rankings</span>
+        <span class="cycle-pill">2028 Cycle</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="user-chip" id="userChip">
+        <span class="user-avatar">KR</span>
+        <span class="user-name" id="userName">K. Ramakrishna</span>
+      </div>
+      <button class="logout-btn" id="signOutBtn">Logout</button>
+    </div>
+  </header>
+
+  <!-- Hidden element for backward compatibility -->
+  <div id="userEmail" style="display: none;"></div>
+
+  <!-- Two-Column Workspace -->
+  <div class="workspace-container">
+    <!-- Left Column: Main Content -->
+    <main class="main-column">
+      <!-- Welcome Card -->
+      <div class="welcome-card">
+        <div class="welcome-header">
+          <h1 class="welcome-title">KL University — Data Workspace</h1>
         </div>
-        <div class="cycle-badge">2028 Cycle</div>
-      </div>
-
-      <nav class="sidebar-nav" aria-label="Portal navigation">
-        <a href="#" class="sidebar-link" data-section="overview">
-          <span class="sidebar-icon">○</span>
-          Overview
-        </a>
-        <a href="#" class="sidebar-link" data-section="profile">
-          <span class="sidebar-icon">●</span>
-          Profile
-        </a>
-        <div class="sidebar-group">
-          <button class="sidebar-toggle" aria-expanded="true" aria-controls="statistics-menu">
-            <span class="sidebar-icon">☰</span>
-            Statistics
-            <span class="toggle-arrow">▼</span>
-          </button>
-          <div class="sidebar-submenu" id="statistics-menu">
-            <a href="#" class="sidebar-link active" data-section="data-submission">
-              <span class="sidebar-icon">└</span>
-              Data Submission
-            </a>
-            <a href="#" class="sidebar-link disabled" data-section="subject-rankings">
-              <span class="sidebar-icon">└</span>
-              TR Rankings by Subject 2028
-              <span class="coming-soon">Coming Soon</span>
-            </a>
-            <a href="#" class="sidebar-link disabled" data-section="sustainability">
-              <span class="sidebar-icon">└</span>
-              Sustainability 2028
-              <span class="coming-soon">Coming Soon</span>
-            </a>
-          </div>
-        </div>
-        <a href="#" class="sidebar-link" data-section="messages">
-          <span class="sidebar-icon">✉</span>
-          Messages
-          <span class="notification-badge">3</span>
-        </a>
-      </nav>
-
-      <div class="sidebar-footer">
-        <div class="user-info">
-          <span class="user-email" id="userEmail">loading...</span>
-        </div>
-        <button class="sign-out-btn" id="signOutBtn">Sign Out</button>
-      </div>
-    </aside>
-
-    <!-- Main Content Area -->
-    <main class="portal-main">
-      <!-- Breadcrumb -->
-      <div class="portal-breadcrumb">
-        <a href="#" class="breadcrumb-link">Statistics</a>
-        <span class="breadcrumb-separator">/</span>
-        <span class="breadcrumb-current">Data Submission</span>
-      </div>
-
-      <!-- Page Header -->
-      <div class="portal-header">
-        <h1>Data Submission</h1>
-        <p class="portal-subtitle">Submit your institutional data for the TR World University Rankings 2028</p>
-      </div>
-
-      <!-- Notice Strip -->
-      <div class="notice-strip">
-        <p><strong>Important:</strong> All data submissions must be completed by the deadline. Review guidelines before starting.</p>
-        <p>Save your progress frequently using the "Save Draft" button. Drafts are stored locally in your browser.</p>
+        <p class="welcome-text">Manage your institutional profile and submit verified metrics for the 2028 ranking cycle.</p>
       </div>
 
       <!-- Active Ranking Card -->
       <div class="ranking-card" id="rankingCard">
-        <div class="ranking-card-header">
-          <div>
-            <h2>TR World University Rankings 2028</h2>
-            <span class="ranking-status" id="rankingStatus">In Progress</span>
-          </div>
-          <div class="ranking-deadline">
-            <span class="deadline-label">Deadline</span>
-            <span class="deadline-date">31 March 2028</span>
+        <div class="ranking-card-top">
+          <div class="ranking-info">
+            <h2 class="ranking-title">TR World University Rankings 2028</h2>
+            <span class="ranking-badge" id="rankingStatus">In Progress</span>
           </div>
         </div>
 
         <div class="ranking-progress">
-          <div class="progress-bar">
-            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          <div class="progress-track">
+            <div class="progress-bar" id="progressFill" style="width: 0%"></div>
           </div>
-          <span class="progress-text" id="progressText">0% Complete</span>
+          <span class="progress-label" id="progressText">0% Complete</span>
         </div>
 
-        <div class="ranking-card-actions">
+        <div class="ranking-actions">
           <button class="btn-primary" id="startSubmissionBtn">Start Submission</button>
-          <button class="btn-secondary" id="guidelinesBtn">Guidelines</button>
+          <button class="btn-secondary" id="guidelinesBtn">View Guidelines</button>
         </div>
       </div>
 
@@ -227,34 +173,58 @@
           <button class="btn-primary" id="submitBtn">Submit</button>
         </div>
       </div>
+    </main>
 
-      <!-- Guidelines Modal -->
-      <div class="modal" id="guidelinesModal" style="display: none;">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2>Submission Guidelines</h2>
-            <button class="modal-close" id="closeGuidelinesBtn">×</button>
-          </div>
-          <div class="modal-body">
-            <h3>Data Requirements</h3>
-            <ul>
-              <li>All numerical values must be for the most recent academic year.</li>
-              <li>Faculty counts should include full-time and part-time academic staff.</li>
-              <li>Student counts should include both undergraduate and graduate students.</li>
-              <li>Research data should cover the last 5 years.</li>
-            </ul>
-            <h3>File Upload Guidelines</h3>
-            <ul>
-              <li>Maximum file size: 10MB per file.</li>
-              <li>Accepted formats: CSV, XLSX.</li>
-              <li>Ensure column headers match the required data fields.</li>
-            </ul>
-            <h3>Deadlines</h3>
-            <p>All submissions must be completed by 31 March 2028, 23:59 UTC.</p>
-          </div>
+    <!-- Right Column: Summary Panel -->
+    <aside class="summary-column">
+      <div class="summary-card">
+        <h3 class="summary-title">Submission Status</h3>
+        <div class="summary-item">
+          <span class="summary-label">Status</span>
+          <span class="summary-value status-in-progress">In Progress</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Deadline</span>
+          <span class="summary-value">30 June 2027</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Coordinator</span>
+          <span class="summary-value">Dr. K. Ramakrishna</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item">
+          <span class="summary-label">Support</span>
+          <a href="mailto:support@trranking.com" class="summary-link">support@trranking.com</a>
         </div>
       </div>
-    </main>
+    </aside>
+  </div>
+
+  <!-- Guidelines Modal -->
+  <div class="modal" id="guidelinesModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Submission Guidelines</h2>
+        <button class="modal-close" id="closeGuidelinesBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <h3>Data Requirements</h3>
+        <ul>
+          <li>All numerical values must be for the most recent academic year.</li>
+          <li>Faculty counts should include full-time and part-time academic staff.</li>
+          <li>Student counts should include both undergraduate and graduate students.</li>
+          <li>Research data should cover the last 5 years.</li>
+        </ul>
+        <h3>File Upload Guidelines</h3>
+        <ul>
+          <li>Maximum file size: 10MB per file.</li>
+          <li>Accepted formats: CSV, XLSX.</li>
+          <li>Ensure column headers match the required data fields.</li>
+        </ul>
+        <h3>Deadlines</h3>
+        <p>All submissions must be completed by 30 June 2027, 23:59 UTC.</p>
+      </div>
+    </div>
   </div>
 
   <script src="portal.js"></script>
