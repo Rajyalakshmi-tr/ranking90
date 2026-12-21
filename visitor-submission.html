@@ -210,22 +210,6 @@
       padding: 0 12px;
     }
 
-    .request-access-link {
-      text-align: center;
-      margin-top: 16px;
-    }
-
-    .request-access-link a {
-      color: var(--navy);
-      font-size: 13px;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .request-access-link a:hover {
-      text-decoration: underline;
-    }
-
     .btn-google {
       width: 100%;
       padding: 11px 16px;
@@ -335,10 +319,6 @@
             <a href="#" id="forgotPasswordLink">Forgot Password?</a>
           </div>
 
-          <div class="request-access-link">
-            <a href="#" id="requestAccessLink">Request a Login</a>
-          </div>
-
           <form id="requestForm" class="hidden">
             <div class="form-group">
               <label for="reqName">Full Name</label>
@@ -420,7 +400,6 @@
     const userEmailLabel = document.getElementById('userEmailLabel');
     const logoutBtn = document.getElementById('logoutBtn');
     const googleSignInBtn = document.getElementById('googleSignInBtn');
-    const requestAccessLink = document.getElementById('requestAccessLink');
     const backToLoginBtn = document.getElementById('backToLoginBtn');
     const forgotPasswordLink = document.getElementById('forgotPasswordLink');
 
@@ -448,11 +427,6 @@
       requestForm.classList.toggle('hidden', !openRequest);
       statusMsg.className = 'status-msg';
     }
-
-    requestAccessLink.addEventListener('click', (e) => {
-      e.preventDefault();
-      setRequestMode(true);
-    });
 
     backToLoginBtn.addEventListener('click', () => {
       setRequestMode(false);
