@@ -175,8 +175,8 @@
     }
 
     .forgot-password-link {
-      text-align: right;
-      margin-bottom: 16px;
+      text-align: center;
+      margin-top: 16px;
     }
 
     .forgot-password-link a {
@@ -212,7 +212,7 @@
 
     .request-access-link {
       text-align: center;
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     .request-access-link a {
@@ -305,25 +305,6 @@
 
       <div class="portal-card">
         <div id="authSection">
-          <form id="loginForm">
-            <div class="form-group">
-              <label for="loginEmail">Email</label>
-              <input type="email" id="loginEmail" required placeholder="name@institution.edu">
-            </div>
-            <div class="form-group">
-              <label for="loginPassword">Password</label>
-              <input type="password" id="loginPassword" required placeholder="Enter password">
-            </div>
-            <div class="forgot-password-link">
-              <a href="#" id="forgotPasswordLink">Forgot Password?</a>
-            </div>
-            <button type="submit" class="btn-primary">Login</button>
-          </form>
-
-          <div class="divider">
-            <span>or</span>
-          </div>
-
           <button type="button" id="googleSignInBtn" class="btn-google">
             <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
               <path d="M17.64 9.2c0-.637-.057-1.252-.164-1.841H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
@@ -334,8 +315,28 @@
             Sign in with Google
           </button>
 
+          <div class="divider">
+            <span>or sign in with email</span>
+          </div>
+
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <input type="email" id="loginEmail" required placeholder="your.email@example.com">
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" required placeholder="Enter your password">
+            </div>
+            <button type="submit" class="btn-primary">Login</button>
+          </form>
+
+          <div class="forgot-password-link">
+            <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+          </div>
+
           <div class="request-access-link">
-            <a href="#" id="requestAccessLink">Request Access</a>
+            <a href="#" id="requestAccessLink">Request a Login</a>
           </div>
 
           <form id="requestForm" class="hidden">
