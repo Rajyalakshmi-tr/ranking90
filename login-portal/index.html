@@ -274,13 +274,13 @@
   <div class="submission-page">
     <header class="submission-header">
       <div class="submission-header-logo">
-        <img src="./TR_logo.png" alt="TR Rankings Logo" onerror="this.style.display='none';">
+        <img src="/TR_logo.png" alt="TR Rankings Logo" onerror="this.style.display='none';">
         <div class="submission-header-logo-text">
           <strong>TR RANKINGS</strong>
           <small>DATA SUBMISSION PORTAL</small>
         </div>
       </div>
-      <a href="index.html" class="back-link">← Back to TR Rankings</a>
+      <a href="/" class="back-link">← Back to TR Rankings</a>
     </header>
 
     <main class="submission-content">
@@ -434,7 +434,7 @@
 
     googleSignInBtn.addEventListener('click', async () => {
       if (!sb) return showStatus('Supabase configuration is missing.', true);
-      const { error } = await sb.auth.signInWithOAuth({ provider: 'google' });
+      const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: 'https://trranking.com/login-portal/' } });
       if (error) {
         showStatus(error.message || 'Google sign in failed.', true);
       }
