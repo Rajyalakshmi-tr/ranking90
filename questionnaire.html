@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b4e">
+  <meta name="description" content="TR Rankings - Questionnaire Portal">
+  <title>Questionnaire | TR Rankings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .questionnaire-layout {
+      display: flex;
+      min-height: calc(100vh - 180px);
+    }
+
+    .sidebar {
+      width: 20%;
+      background: var(--navy);
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar h2 {
+      margin: 0 0 20px;
+      font-size: 14px;
+      letter-spacing: 0.15em;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .sidebar-link {
+      padding: 12px 16px;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 13px;
+      border-radius: 6px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .sidebar-link.active {
+      background: rgba(197, 161, 106, 0.2);
+      color: var(--gold-light);
+    }
+
+    .sidebar-link-icon {
+      font-size: 16px;
+    }
+
+    .main-content {
+      width: 80%;
+      padding: 40px 60px;
+      background: var(--paper);
+    }
+
+    .main-content h1 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--navy);
+      margin: 0 0 10px;
+    }
+
+    .main-content p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 30px;
+    }
+
+    .form-section {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 20px;
+    }
+
+    .form-section h3 {
+      font-size: 18px;
+      color: var(--navy);
+      margin: 0 0 20px;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .btn-submit {
+      padding: 14px 32px;
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--navy2);
+      transform: translateY(-2px);
+    }
+
+    .content-panel {
+      display: none;
+    }
+
+    .content-panel.active {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .questionnaire-layout {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 20px;
+      }
+
+      .main-content {
+        width: 100%;
+        padding: 30px 20px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"><span>TR RANKINGS</span><span>OFFICIAL LAUNCH · 11 DECEMBER 2026 · 11:00 AM IST</span></div>
+  <header class="header">
+    <div class="nav-container">
+      <a class="identity" href="index.html" aria-label="TR Global Rankings home">
+<img
+    src="./TR_logo.png"
+    alt="TR Global Rankings Logo"
+    class="brand-logo"
+>
+        <span class="identity-text"><strong>TR RANKINGS</strong><small>WORLD UNIVERSITY INTELLIGENCE</small></span>
+      </a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="navigation" class="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#launch">Our Launch</a>
+        <a href="about.html">About</a>
+        <a href="index.html#methodology">Methodology</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="/login-portal/" class="submit-data-btn current">Submit Data</a>
+            </nav>
+    </div>
+  </header>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF8DTGGV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+  <div class="questionnaire-layout">
+    <!-- Sidebar (20%) -->
+    <aside class="sidebar">
+      <h2>MENU</h2>
+      <a href="#" class="sidebar-link active" data-panel="profile">
+        <span class="sidebar-link-icon">👤</span>
+        Profile
+      </a>
+      <a href="#" class="sidebar-link" data-panel="statistics">
+        <span class="sidebar-link-icon">📊</span>
+        Statistics
+      </a>
+      <a href="#" class="sidebar-link" data-panel="contact-list">
+        <span class="sidebar-link-icon">📋</span>
+        Contact List
+      </a>
+      <a href="#" class="sidebar-link" data-panel="questionnaire">
+        <span class="sidebar-link-icon">📝</span>
+        Questionnaire
+      </a>
+    </aside>
+
+    <!-- Main Content (80%) -->
+    <main class="main-content">
+      <!-- Profile Panel -->
+      <div class="content-panel active" id="panel-profile">
+        <h1>Profile</h1>
+        <p>Manage your institutional profile information.</p>
+        
+        <div class="form-section">
+          <h3>Institution Information</h3>
+          <form id="profileForm">
+            <div class="form-group">
+              <label for="institutionName">Institution Name</label>
+              <input type="text" id="institutionName" placeholder="Enter institution name">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="institutionType">Institution Type</label>
+                <select id="institutionType">
+                  <option value="">Select type</option>
+                  <option value="public">Public University</option>
+                  <option value="private">Private University</option>
+                  <option value="college">College</option>
+                  <option value="institute">Institute</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="country">Country</label>
+                <input type="text" id="country" placeholder="Enter country">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="address">Address</label>
+              <textarea id="address" placeholder="Enter full address"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="website">Website</label>
+                <input type="url" id="website" placeholder="https://">
+              </div>
+              <div class="form-group">
+                <label for="establishedYear">Year Established</label>
+                <input type="number" id="establishedYear" placeholder="e.g., 1900">
+              </div>
+            </div>
+            <button type="submit" class="btn-submit">Save Profile</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Statistics Panel -->
+      <div class="content-panel" id="panel-statistics">
+        <h1>Statistics</h1>
+        <p>View your submission statistics and progress.</p>
+        
+        <div class="form-section">
+          <h3>Submission Overview</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Total Submissions</label>
+              <input type="text" value="0" readonly>
+            </div>
+            <div class="form-group">
+              <label>Pending Reviews</label>
+              <input type="text" value="0" readonly>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Approved Submissions</label>
+              <input type="text" value="0" readonly>
+            </div>
+            <div class="form-group">
+              <label>Last Submission Date</label>
+              <input type="text" value="Not submitted yet" readonly>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact List Panel -->
+      <div class="content-panel" id="panel-contact-list">
+        <h1>Contact List</h1>
+        <p>Manage your institution's contact information.</p>
+        
+        <div class="form-section">
+          <h3>Add Contact</h3>
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Full Name</label>
+                <input type="text" id="contactName" placeholder="Enter full name">
+              </div>
+              <div class="form-group">
+                <label for="contactRole">Role</label>
+                <select id="contactRole">
+                  <option value="">Select role</option>
+                  <option value="coordinator">Coordinator</option>
+                  <option value="data-manager">Data Manager</option>
+                  <option value="dean">Dean</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" placeholder="Enter email address">
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">Phone</label>
+              <input type="tel" id="contactPhone" placeholder="Enter phone number">
+            </div>
+            <button type="submit" class="btn-submit">Add Contact</button>
+          </form>
+        </div>
+
+        <div class="form-section">
+          <h3>Existing Contacts</h3>
+          <p style="color: var(--muted); font-size: 14px;">No contacts added yet.</p>
+        </div>
+      </div>
+
+      <!-- Questionnaire Panel -->
+      <div class="content-panel" id="panel-questionnaire">
+        <h1>Questionnaire</h1>
+        <p>Complete the institutional data questionnaire for the 2028 ranking cycle.</p>
+        
+        <div class="form-section">
+          <h3>Section 1: Basic Information</h3>
+          <form id="questionnaireForm">
+            <div class="form-group">
+              <label for="q1">1. What is your institution's total student enrollment?</label>
+              <input type="number" id="q1" placeholder="Enter number">
+            </div>
+            <div class="form-group">
+              <label for="q2">2. How many full-time faculty members does your institution have?</label>
+              <input type="number" id="q2" placeholder="Enter number">
+            </div>
+            <div class="form-group">
+              <label for="q3">3. What is the total number of academic programs offered?</label>
+              <input type="number" id="q3" placeholder="Enter number">
+            </div>
+          </form>
+        </div>
+
+        <div class="form-section">
+          <h3>Section 2: Research Output</h3>
+          <div class="form-group">
+            <label for="q4">4. Number of research publications in the last 5 years:</label>
+            <input type="number" id="q4" placeholder="Enter number">
+          </div>
+          <div class="form-group">
+            <label for="q5">5. Total research funding received (in USD):</label>
+            <input type="number" id="q5" placeholder="Enter amount">
+          </div>
+          <div class="form-group">
+            <label for="q6">6. Number of research collaborations with international institutions:</label>
+            <input type="number" id="q6" placeholder="Enter number">
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Section 3: Internationalization</h3>
+          <div class="form-group">
+            <label for="q7">7. Percentage of international students:</label>
+            <input type="number" id="q7" placeholder="Enter percentage" min="0" max="100">
+          </div>
+          <div class="form-group">
+            <label for="q8">8. Percentage of international faculty:</label>
+            <input type="number" id="q8" placeholder="Enter percentage" min="0" max="100">
+          </div>
+          <div class="form-group">
+            <label for="q9">9. Number of exchange programs active:</label>
+            <input type="number" id="q9" placeholder="Enter number">
+          </div>
+        </div>
+
+        <button type="submit" form="questionnaireForm" class="btn-submit">Submit Questionnaire</button>
+      </div>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <a class="identity footer-identity" href="index.html"><img src="./TR_logo.png" alt="TR Global Rankings Logo" class="brand-logo"><span class="identity-text"><strong>TR RANKINGS</strong><small>WORLD UNIVERSITY INTELLIGENCE</small></span></a>
+      <p>Empowering higher education institutions worldwide through transparent, data-driven academic benchmarking.</p>
+      <div class="footer-nav"><a href="about.html">About</a><a href="index.html#methodology">Methodology</a><a href="index.html#contact">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> TR Global Rankings. All rights reserved.</span><span>Transparency · Trust · Global Excellence</span></div>
+  </footer>
+  <script src="script.js"></script>
+
+  <script>
+    // Sidebar navigation
+    document.querySelectorAll('.sidebar-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        // Remove active class from all links
+        document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+        // Add active class to clicked link
+        link.classList.add('active');
+        
+        // Hide all panels
+        document.querySelectorAll('.content-panel').forEach(panel => panel.classList.remove('active'));
+        // Show selected panel
+        const panelId = link.dataset.panel;
+        document.getElementById(`panel-${panelId}`).classList.add('active');
+      });
+    });
+
+    // Form submissions
+    document.getElementById('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Profile saved successfully!');
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Contact added successfully!');
+    });
+
+    document.getElementById('questionnaireForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Questionnaire submitted successfully!');
+    });
+  </script>
+</body>
+</html>
