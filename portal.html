@@ -12,23 +12,45 @@
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF8DTGGV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <body class="portal-body">
-  <!-- Minimal Top Header -->
-  <header class="portal-header">
-    <div class="header-left">
-      <div class="brand">
-        <span class="brand-text">TR Global Rankings</span>
-        <span class="cycle-pill">2028 Cycle</span>
-      </div>
-    </div>
-    <div class="header-right">
-      <div class="user-chip" id="userChip">
-        <span class="user-avatar">KR</span>
-        <span class="user-name" id="userName">K. Ramakrishna</span>
-      </div>
-      <button class="logout-btn" id="signOutBtn">Logout</button>
+  <div class="topline"><span>TR RANKINGS</span><span>OFFICIAL LAUNCH · 11 DECEMBER 2026 · 11:00 AM IST</span></div>
+  <header class="header">
+    <div class="nav-container">
+      <a class="identity" href="index.html" aria-label="TR Global Rankings home">
+<img
+    src="./TR_logo.png"
+    alt="TR Global Rankings Logo"
+    class="brand-logo"
+>
+        <span class="identity-text"><strong>TR RANKINGS</strong><small>WORLD UNIVERSITY INTELLIGENCE</small></span>
+      </a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navigation" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="navigation" class="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#launch">Our Launch</a>
+        <a href="about.html">About</a>
+        <a href="index.html#methodology">Methodology</a>
+        <a href="index.html#contact">Contact</a>
+        <div class="user-chip" id="userChip">
+          <span class="user-avatar">KR</span>
+          <span class="user-name" id="userName">K. Ramakrishna</span>
+        </div>
+        <button class="logout-btn" id="signOutBtn">Logout</button>
+            </nav>
     </div>
   </header>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF8DTGGV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 
   <!-- Hidden element for backward compatibility -->
   <div id="userEmail" style="display: none;"></div>
@@ -227,6 +249,15 @@
     </div>
   </div>
 
+  <footer class="footer">
+    <div class="footer-main">
+      <a class="identity footer-identity" href="index.html"><img src="./TR_logo.png" alt="TR Global Rankings Logo" class="brand-logo"><span class="identity-text"><strong>TR RANKINGS</strong><small>WORLD UNIVERSITY INTELLIGENCE</small></span></a>
+      <p>Empowering higher education institutions worldwide through transparent, data-driven academic benchmarking.</p>
+      <div class="footer-nav"><a href="about.html">About</a><a href="index.html#methodology">Methodology</a><a href="index.html#contact">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> TR Global Rankings. All rights reserved.</span><span>Transparency · Trust · Global Excellence</span></div>
+  </footer>
+  <script src="script.js"></script>
   <script src="portal.js"></script>
 </body>
 </html>

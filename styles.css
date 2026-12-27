@@ -1086,6 +1086,61 @@ background:rgba(255,255,255,.12)
   transform: translateY(-2px);
 }
 
+.submit-data-btn.current {
+  background: var(--navy);
+  color: white;
+}
+
+/* Portal User Chip in Navigation */
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  margin-left: auto;
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  border-radius: 50%;
+}
+
+.user-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--navy);
+}
+
+.logout-btn {
+  padding: 6px 12px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-left: 8px;
+}
+
+.logout-btn:hover {
+  background: var(--ivory);
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
 @media (max-width: 780px) {
   .submit-data-btn {
     display: none;
@@ -1098,6 +1153,11 @@ background:rgba(255,255,255,.12)
     background: var(--gold);
     color: #142d4b;
     text-align: center;
+  }
+
+  .user-chip,
+  .logout-btn {
+    display: none;
   }
 }
 

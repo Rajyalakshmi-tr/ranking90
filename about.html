@@ -2,9 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b4e">
   <meta name="description" content="About TR Rankings - our vision, mission and principles for transparent, data-driven university rankings.">
   <title>About - TR Rankings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <style>
@@ -47,14 +51,8 @@
     }
   </style>
 </head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF8DTGGV"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <body>
-
+  <div class="topline"><span>TR RANKINGS</span><span>OFFICIAL LAUNCH · 11 DECEMBER 2026 · 11:00 AM IST</span></div>
   <header class="header">
     <div class="nav-container">
       <a class="identity" href="index.html" aria-label="TR Global Rankings home">
@@ -72,10 +70,16 @@
         <a class="current" aria-current="page" href="about.html">About</a>
         <a href="index.html#methodology">Methodology</a>
         <a href="index.html#contact">Contact</a>
+        <a href="/login-portal/" class="submit-data-btn">Submit Data</a>
             </nav>
-     <a class="institution-link" href="portal.html">Institutional Enquiry <span aria-hidden="true">↗</span></a>
     </div>
   </header>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF8DTGGV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
   
   <main class="about-page">
 
@@ -146,7 +150,8 @@
     </section>
 
   </main>
-<footer class="footer">
+
+  <footer class="footer">
     <div class="footer-main">
       <a class="identity footer-identity" href="index.html"><img src="./TR_logo.png" alt="TR Global Rankings Logo" class="brand-logo"><span class="identity-text"><strong>TR RANKINGS</strong><small>WORLD UNIVERSITY INTELLIGENCE</small></span></a>
       <p>Empowering higher education institutions worldwide through transparent, data-driven academic benchmarking.</p>
@@ -154,15 +159,6 @@
     </div>
     <div class="footer-bottom"><span>© <span id="year"></span> TR Global Rankings. All rights reserved.</span><span>Transparency · Trust · Global Excellence</span></div>
   </footer>
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  var menuButton = document.getElementById('menuButton');
-  var navigation = document.getElementById('navigation');
-  menuButton.addEventListener('click', function () {
-    var open = navigation.classList.toggle('open');
-    menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-</script>
+  <script src="script.js"></script>
 </body>
 </html>
