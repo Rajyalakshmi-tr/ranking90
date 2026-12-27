@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b4e">
+  <title>Admin | TR Rankings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .admin-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 50px 6%;
+    }
+    .admin-title {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 30px;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+    .admin-sub {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 28px;
+    }
+    .admin-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(16,43,78,0.08);
+      margin-bottom: 24px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid rgba(16,43,78,0.22);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .btn-primary {
+      padding: 11px 20px;
+      border: none;
+      border-radius: 8px;
+      background: var(--navy);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-approve {
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #165b33;
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-reject {
+      padding: 6px 14px;
+      border: 1px solid #9b1c1c;
+      border-radius: 6px;
+      background: transparent;
+      color: #9b1c1c;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+    .status-msg.show { display: block; }
+    .status-msg.ok { background: #e8f6ee; color: #165b33; }
+    .status-msg.err { background: #fdecec; color: #9b1c1c; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 2px solid var(--line);
+      color: var(--navy);
+      font-weight: 600;
+    }
+    td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--navy);
+      vertical-align: top;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge.pending { background: #fdf3d7; color: #8a6d00; }
+    .badge.approved { background: #e8f6ee; color: #165b33; }
+    .badge.rejected { background: #fdecec; color: #9b1c1c; }
+    .cred-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--ivory);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: monospace;
+      word-break: break-all;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="topline"><span>TR RANKINGS</span><span>ADMIN CONSOLE</span></div>
+  <header class="header">
+    <div class="nav-container">
+      <a class="identity" href="../index.html" aria-label="TR Global Rankings home">
+        <img src="../TR_logo.png" alt="TR Global Rankings Logo" class="brand-logo">
+        <span class="identity-text"><strong>TR RANKINGS</strong><small>WORLD UNIVERSITY INTELLIGENCE</small></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <h1 class="admin-title">Access Requests</h1>
+    <p class="admin-sub">Review and approve portal access requests.</p>
+
+    <div class="admin-card" id="keyCard">
+      <div class="form-group">
+        <label for="adminKey">Admin Key</label>
+        <input type="password" id="adminKey" placeholder="Enter admin secret">
+      </div>
+      <button class="btn-primary" id="unlockBtn">Unlock</button>
+      <div id="keyStatus" class="status-msg" role="status"></div>
+    </div>
+
+    <div class="admin-card hidden" id="requestsCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px;">
+        <h3 style="margin:0; font-size:16px; color:var(--navy);">Requests</h3>
+        <button class="btn-primary" id="refreshBtn" style="padding:8px 16px; font-size:13px;">Refresh</button>
+      </div>
+      <div id="requestsTable"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom"><span>© <span id="year"></span> TR Global Rankings. All rights reserved.</span></div>
+  </footer>
+  <script src="../script.js"></script>
+
+  <script>
+    const SUPABASE_URL = 'https://jeaxzurnvuyzuernqovj.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_WfNTASFUCg9jXx4wXkJwug_lvU0Uh1U';
+    const FUNCTION_URL = `${SUPABASE_URL}/functions/v1/hyper-endpoint`;
+
+    const adminKeyInput = document.getElementById('adminKey');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const keyStatus = document.getElementById('keyStatus');
+    const keyCard = document.getElementById('keyCard');
+    const requestsCard = document.getElementById('requestsCard');
+    const requestsTable = document.getElementById('requestsTable');
+    const refreshBtn = document.getElementById('refreshBtn');
+
+    function showKeyStatus(text, isError = false) {
+      keyStatus.textContent = text;
+      keyStatus.className = 'status-msg show ' + (isError ? 'err' : 'ok');
+    }
+
+    function getAdminKey() {
+      return sessionStorage.getItem('admin_secret') || '';
+    }
+
+    async function callAdmin(payload) {
+      const res = await fetch(FUNCTION_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          apikey: SUPABASE_ANON_KEY,
+          'x-admin-key': getAdminKey()
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data || data.status !== 'success') {
+        throw new Error((data && data.message) || 'Request failed');
+      }
+      return data;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function renderRequests(requests) {
+      if (!requests || requests.length === 0) {
+        requestsTable.innerHTML = '<p style="color:var(--muted); font-size:14px;">No access requests yet.</p>';
+        return;
+      }
+      const rows = requests.map((r) => `
+        <tr>
+          <td>${escapeHtml(r.name)}</td>
+          <td>${escapeHtml(r.email)}</td>
+          <td>${escapeHtml(r.institution)}</td>
+          <td>${escapeHtml(r.role)}</td>
+          <td><span class="badge ${escapeHtml(r.status)}">${escapeHtml(r.status)}</span></td>
+          <td>${r.created_at ? new Date(r.created_at).toLocaleString() : ''}</td>
+          <td>${r.status === 'pending' ? `
+            <button class="btn-approve" data-action="approve" data-email="${escapeHtml(r.email)}" data-name="${escapeHtml(r.name)}">Approve</button>
+            <button class="btn-reject" data-action="reject" data-email="${escapeHtml(r.email)}">Reject</button>
+          ` : ''}</td>
+        </tr>
+      `).join('');
+      requestsTable.innerHTML = `
+        <table>
+          <thead><tr><th>Name</th><th>Email</th><th>Institution</th><th>Role</th><th>Status</th><th>Requested</th><th>Actions</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div id="credResult"></div>
+      `;
+
+      requestsTable.querySelectorAll('button[data-action]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          try {
+            const result = await callAdmin({
+              action: btn.dataset.action,
+              email: btn.dataset.email,
+              name: btn.dataset.name
+            });
+            if (btn.dataset.action === 'approve' && result.temp_password) {
+              const credBox = document.getElementById('credResult');
+              credBox.innerHTML = `
+                <div class="cred-box">
+                  Approved <strong>${escapeHtml(result.email)}</strong> — temporary password:
+                  <strong>${escapeHtml(result.temp_password)}</strong>
+                  <div style="margin-top:6px;"><button class="btn-primary" id="copyCredBtn" style="padding:6px 14px; font-size:12px;">Copy credentials</button></div>
+                </div>`;
+              document.getElementById('copyCredBtn').addEventListener('click', () => {
+                navigator.clipboard.writeText(`${result.email} / ${result.temp_password}`);
+              });
+            }
+            loadRequests();
+          } catch (err) {
+            alert(err.message || 'Action failed');
+            btn.disabled = false;
+          }
+        });
+      });
+    }
+
+    async function loadRequests() {
+      requestsTable.innerHTML = '<p style="color:var(--muted); font-size:14px;">Loading...</p>';
+      try {
+        const data = await callAdmin({ action: 'list' });
+        renderRequests(data.requests);
+      } catch (err) {
+        if (err.message === 'Unauthorized') {
+          sessionStorage.removeItem('admin_secret');
+          keyCard.classList.remove('hidden');
+          requestsCard.classList.add('hidden');
+          showKeyStatus('Invalid admin key.', true);
+        } else {
+          requestsTable.innerHTML = `<p style="color:#9b1c1c; font-size:14px;">${escapeHtml(err.message)}</p>`;
+        }
+      }
+    }
+
+    unlockBtn.addEventListener('click', () => {
+      const key = adminKeyInput.value.trim();
+      if (!key) return showKeyStatus('Enter the admin key.', true);
+      sessionStorage.setItem('admin_secret', key);
+      keyCard.classList.add('hidden');
+      requestsCard.classList.remove('hidden');
+      loadRequests();
+    });
+
+    adminKeyInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') unlockBtn.click();
+    });
+
+    refreshBtn.addEventListener('click', loadRequests);
+
+    // Auto-unlock if key already in session
+    if (getAdminKey()) {
+      keyCard.classList.add('hidden');
+      requestsCard.classList.remove('hidden');
+      loadRequests();
+    }
+  </script>
+</body>
+</html>
