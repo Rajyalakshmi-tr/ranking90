@@ -656,10 +656,7 @@
           localStorage.setItem(SUBMITTED_KEY, 'true');
         } catch (err) { /* storage unavailable */ }
         lockQuestionnaire();
-        showQStatus('Questionnaire submitted successfully! Redirecting to login...');
-        localStorage.removeItem('demo_session');
-        if (sb) await sb.auth.signOut();
-        setTimeout(() => { window.location.href = LOGIN_PAGE; }, 1500);
+        showQStatus('Questionnaire submitted successfully!');
       } catch (err) {
         showQStatus(err.message || 'Submission failed. Please try again.', true);
         if (submitBtn) submitBtn.disabled = false;
