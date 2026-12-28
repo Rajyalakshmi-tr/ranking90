@@ -323,7 +323,10 @@
         </div>
 
         <div id="questionnaireStatus" class="status-msg" role="status"></div>
-        <button type="submit" form="questionnaireForm" class="btn-submit">Submit Questionnaire</button>
+        <div style="display: flex; gap: 12px;">
+          <button type="submit" form="questionnaireForm" class="btn-submit">Submit Questionnaire</button>
+          <button type="button" id="saveDraftBtn" class="btn-submit" style="background: var(--ivory); color: var(--navy); border: 1px solid var(--line);">Save as Draft</button>
+        </div>
       </div>
 
       <!-- Contact List Panel -->
@@ -556,6 +559,36 @@
       }
     }
 
+    // Save as Draft - stores current answers in localStorage
+    const saveDraftBtn = document.getElementById('saveDraftBtn');
+
+    function getDraft() {
+      try {
+        return JSON.parse(localStorage.getItem('questionnaire_draft') || '{}');
+      } catch (err) {
+        return {};
+      }
+    }
+
+    // Prefill form from a saved draft
+    Object.entries(getDraft()).forEach(([key, val]) => {
+      const el = document.getElementById(key);
+      if (el && val !== '') el.value = val;
+    });
+
+    saveDraftBtn.addEventListener('click', () => {
+      const draft = {};
+      ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9'].forEach((id) => {
+        draft[id] = document.getElementById(id).value;
+      });
+      try {
+        localStorage.setItem('questionnaire_draft', JSON.stringify(draft));
+      } catch (err) {
+        return showQStatus('Please allow site storage in your browser to save a draft.', true);
+      }
+      showQStatus('Draft saved. You can continue later.');
+    });
+
     document.getElementById('questionnaireForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = document.querySelector('button[form="questionnaireForm"]');
@@ -577,6 +610,7 @@
       try {
         await submitToZohoSheet(row);
         e.target.reset();
+        localStorage.removeItem('questionnaire_draft');
         showQStatus('Questionnaire submitted successfully! Redirecting to login...');
         localStorage.removeItem('demo_session');
         if (sb) await sb.auth.signOut();
