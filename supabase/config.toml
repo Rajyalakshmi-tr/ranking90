@@ -1,0 +1,5 @@
+[functions.super-task]
+verify_jwt = false
+
+[functions.hyper-endpoint]
+verify_jwt = false

@@ -43,6 +43,13 @@ CREATE POLICY "Allow public access request insert"
   TO anon, authenticated
   WITH CHECK (true);
 
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT INSERT ON TABLE public.access_requests TO anon, authenticated;
+
+-- Edge Functions use the service_role, which bypasses RLS but still needs table grants
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.access_requests TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.data_submissions TO service_role;
+
 CREATE POLICY "Authenticated users can insert data submissions"
   ON data_submissions
   FOR INSERT
