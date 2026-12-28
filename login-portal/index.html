@@ -246,10 +246,8 @@
       statusMsg.className = 'status-msg';
     }
 
-    const DASHBOARD_PAGE = 'dashboard.html';
-
-    function goToDashboard() {
-      window.location.href = DASHBOARD_PAGE;
+    function loginSuccess() {
+      showStatus('Logged in successfully.', false);
     }
 
     backToLoginBtn.addEventListener('click', () => {
@@ -279,8 +277,8 @@
         } catch (err) {
           return showStatus('Please allow site storage in your browser to use the demo login.', true);
         }
-        showStatus('Logged in successfully (Demo Mode). Loading portal...');
-        setTimeout(goToDashboard, 800);
+        showStatus('Logged in successfully (Demo Mode).');
+        setTimeout(loginSuccess, 800);
         return;
       }
 
@@ -292,8 +290,8 @@
       if (error) {
         showStatus(error.message || 'Login failed.', true);
       } else {
-        showStatus('Logged in successfully. Loading portal...');
-        setTimeout(goToDashboard, 800);
+        showStatus('Logged in successfully.');
+        setTimeout(loginSuccess, 800);
       }
     });
 
@@ -317,28 +315,6 @@
       }
     });
 
-    // Check if user is already logged in on page load
-    function isDemoLoggedIn() {
-      try {
-        return localStorage.getItem('demo_session') === 'active';
-      } catch (err) {
-        return false;
-      }
-    }
-
-    async function checkSession() {
-      if (isDemoLoggedIn()) {
-        goToDashboard();
-        return;
-      }
-      if (!sb) return;
-      const { data: { session } } = await sb.auth.getSession();
-      if (session?.user) {
-        goToDashboard();
-      }
-    }
-
-    checkSession();
   </script>
 </body>
 </html>
