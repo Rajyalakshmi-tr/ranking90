@@ -272,7 +272,13 @@
         <h1>Data Submission</h1>
         <p>Complete the institutional data questionnaire for the 2028 ranking cycle.</p>
 
-        <div class="form-section">
+        <div id="submittedNotice" class="status-msg ok" role="status" style="display:none;">
+          Your data has been submitted and locked. To make changes, please
+          <a href="mailto:admin@trranking.com?subject=Data%20Submission%20Edit%20Request" style="color:#165b33; font-weight:600;">send an edit request</a>
+          to the administrator.
+        </div>
+
+        <div class="form-section" id="questionnaireSection">
           <h3>Section 1: Basic Information</h3>
           <form id="questionnaireForm">
             <div class="form-group">
@@ -589,6 +595,31 @@
       showQStatus('Draft saved. You can continue later.');
     });
 
+    // Lock the questionnaire after submission - edits require an admin request
+    const SUBMITTED_KEY = 'questionnaire_submitted';
+    const submittedNotice = document.getElementById('submittedNotice');
+    const questionnaireSection = document.getElementById('questionnaireSection');
+
+    function isSubmitted() {
+      try {
+        return localStorage.getItem(SUBMITTED_KEY) === 'true';
+      } catch (err) {
+        return false;
+      }
+    }
+
+    function lockQuestionnaire() {
+      questionnaireSection.style.opacity = '0.55';
+      questionnaireSection.style.pointerEvents = 'none';
+      document.getElementById('saveDraftBtn').disabled = true;
+      document.querySelector('button[form="questionnaireForm"]').disabled = true;
+      submittedNotice.style.display = 'block';
+    }
+
+    if (isSubmitted()) {
+      lockQuestionnaire();
+    }
+
     document.getElementById('questionnaireForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = document.querySelector('button[form="questionnaireForm"]');
@@ -611,6 +642,10 @@
         await submitToZohoSheet(row);
         e.target.reset();
         localStorage.removeItem('questionnaire_draft');
+        try {
+          localStorage.setItem(SUBMITTED_KEY, 'true');
+        } catch (err) { /* storage unavailable */ }
+        lockQuestionnaire();
         showQStatus('Questionnaire submitted successfully! Redirecting to login...');
         localStorage.removeItem('demo_session');
         if (sb) await sb.auth.signOut();
