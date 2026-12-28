@@ -609,12 +609,22 @@
     }
 
     function lockQuestionnaire() {
-      questionnaireSection.style.opacity = '0.55';
-      questionnaireSection.style.pointerEvents = 'none';
-      document.getElementById('saveDraftBtn').disabled = true;
-      document.querySelector('button[form="questionnaireForm"]').disabled = true;
-      submittedNotice.style.display = 'block';
-    }
+  document
+    .querySelectorAll('#panel-data-submission input, #panel-data-submission select, #panel-data-submission textarea')
+    .forEach(el => {
+      el.disabled = true;
+    });
+  document
+    .querySelectorAll('#panel-data-submission .form-section')
+    .forEach(sec => {
+      sec.style.opacity = '0.55';
+      sec.style.pointerEvents = 'none';
+    });
+  document.getElementById('saveDraftBtn').disabled = true;
+  const submitBtn = document.querySelector('button[form="questionnaireForm"]');
+  if (submitBtn) submitBtn.disabled = true;
+  submittedNotice.style.display = 'block';
+}
 
     if (isSubmitted()) {
       lockQuestionnaire();
@@ -652,9 +662,9 @@
         setTimeout(() => { window.location.href = LOGIN_PAGE; }, 1500);
       } catch (err) {
         showQStatus(err.message || 'Submission failed. Please try again.', true);
-      } finally {
         if (submitBtn) submitBtn.disabled = false;
-      }
+      } 
+
     });
 
     checkAuth();
