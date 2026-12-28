@@ -349,7 +349,10 @@
       try {
         await submitToZohoSheet(row);
         e.target.reset();
-        showQStatus('Questionnaire submitted successfully!');
+        showQStatus('Questionnaire submitted successfully! Redirecting to login...');
+        localStorage.removeItem('demo_session');
+        if (sb) await sb.auth.signOut();
+        setTimeout(() => { window.location.href = LOGIN_PAGE; }, 1500);
       } catch (err) {
         showQStatus(err.message || 'Submission failed. Please try again.', true);
       } finally {
