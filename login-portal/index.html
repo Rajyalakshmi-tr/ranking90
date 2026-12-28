@@ -317,28 +317,6 @@
       }
     });
 
-    // If already logged in, go straight to the data submission page
-    function isDemoLoggedIn() {
-      try {
-        return localStorage.getItem('demo_session') === 'active';
-      } catch (err) {
-        return false;
-      }
-    }
-
-    async function checkSession() {
-      if (isDemoLoggedIn()) {
-        window.location.href = DASHBOARD_PAGE;
-        return;
-      }
-      if (!sb) return;
-      const { data: { session } } = await sb.auth.getSession();
-      if (session?.user) {
-        window.location.href = DASHBOARD_PAGE;
-      }
-    }
-
-    checkSession();
   </script>
 </body>
 </html>
