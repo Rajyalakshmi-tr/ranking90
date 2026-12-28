@@ -122,6 +122,25 @@
       box-sizing: border-box;
     }
 
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .content-panel {
+      display: none;
+    }
+
+    .content-panel.active {
+      display: block;
+    }
+
     .btn-submit {
       padding: 14px 32px;
       background: var(--navy);
@@ -171,6 +190,10 @@
       .main-content {
         padding: 30px 20px;
       }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -178,9 +201,17 @@
   <div class="questionnaire-layout">
     <aside class="sidebar">
       <h2>MENU</h2>
-      <a href="#" class="sidebar-link active" data-panel="data-submission">
+      <a href="#" class="sidebar-link active" data-panel="profile">
+        <span class="sidebar-link-icon">👤</span>
+        Profile
+      </a>
+      <a href="#" class="sidebar-link" data-panel="data-submission">
         <span class="sidebar-link-icon">📝</span>
         Data Submission
+      </a>
+      <a href="#" class="sidebar-link" data-panel="contact-list">
+        <span class="sidebar-link-icon">📋</span>
+        Contact List
       </a>
       <a href="#" class="sidebar-link" id="logoutLink">
         <span class="sidebar-link-icon">🚪</span> Logout
@@ -188,7 +219,56 @@
     </aside>
 
     <main class="main-content">
-      <div class="content-panel active" id="panel-data-submission">
+      <!-- Profile Panel -->
+      <div class="content-panel active" id="panel-profile">
+        <h1>Profile</h1>
+        <p>Manage your institutional profile information.</p>
+
+        <div class="form-section">
+          <h3>Institution Information</h3>
+          <form id="profileForm">
+            <div class="form-group">
+              <label for="institutionName">Institution Name</label>
+              <input type="text" id="institutionName" placeholder="Enter institution name">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="institutionType">Institution Type</label>
+                <select id="institutionType">
+                  <option value="">Select type</option>
+                  <option value="public">Public University</option>
+                  <option value="private">Private University</option>
+                  <option value="college">College</option>
+                  <option value="institute">Institute</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="country">Country</label>
+                <input type="text" id="country" placeholder="Enter country">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="address">Address</label>
+              <textarea id="address" placeholder="Enter full address"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="website">Website</label>
+                <input type="url" id="website" placeholder="https://">
+              </div>
+              <div class="form-group">
+                <label for="establishedYear">Year Established</label>
+                <input type="number" id="establishedYear" placeholder="e.g., 1900">
+              </div>
+            </div>
+            <button type="submit" class="btn-submit">Save Profile</button>
+          </form>
+          <div id="profileStatus" class="status-msg" role="status" style="margin-top: 14px;"></div>
+        </div>
+      </div>
+
+      <!-- Data Submission Panel -->
+      <div class="content-panel" id="panel-data-submission">
         <h1>Data Submission</h1>
         <p>Complete the institutional data questionnaire for the 2028 ranking cycle.</p>
 
@@ -245,6 +325,51 @@
         <div id="questionnaireStatus" class="status-msg" role="status"></div>
         <button type="submit" form="questionnaireForm" class="btn-submit">Submit Questionnaire</button>
       </div>
+
+      <!-- Contact List Panel -->
+      <div class="content-panel" id="panel-contact-list">
+        <h1>Contact List</h1>
+        <p>Manage your institution's contact information.</p>
+
+        <div class="form-section">
+          <h3>Add Contact</h3>
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Full Name</label>
+                <input type="text" id="contactName" placeholder="Enter full name">
+              </div>
+              <div class="form-group">
+                <label for="contactRole">Role</label>
+                <select id="contactRole">
+                  <option value="">Select role</option>
+                  <option value="coordinator">Coordinator</option>
+                  <option value="data-manager">Data Manager</option>
+                  <option value="dean">Dean</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" placeholder="Enter email address">
+            </div>
+            <div class="form-group">
+              <label for="contactPhone">Phone</label>
+              <input type="tel" id="contactPhone" placeholder="Enter phone number">
+            </div>
+            <button type="submit" class="btn-submit">Add Contact</button>
+          </form>
+          <div id="contactStatus" class="status-msg" role="status" style="margin-top: 14px;"></div>
+        </div>
+
+        <div class="form-section">
+          <h3>Existing Contacts</h3>
+          <div id="contactsList">
+            <p style="color: var(--muted); font-size: 14px;">No contacts added yet.</p>
+          </div>
+        </div>
+      </div>
     </main>
   </div>
 
@@ -295,6 +420,125 @@
       window.location.href = LOGIN_PAGE;
     });
 
+    // Sidebar navigation
+    document.querySelectorAll('.sidebar-link[data-panel]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        document.querySelectorAll('.content-panel').forEach(panel => panel.classList.remove('active'));
+        document.getElementById(`panel-${link.dataset.panel}`).classList.add('active');
+      });
+    });
+
+    // ---- Profile (saved locally, merged into the sheet row on submission) ----
+    const pStatus = document.getElementById('profileStatus');
+
+    function showPStatus(text, isError = false) {
+      pStatus.textContent = text;
+      pStatus.className = 'status-msg show ' + (isError ? 'err' : 'ok');
+    }
+
+    function getSavedProfile() {
+      const defaults = {
+        'Institution Name': '',
+        'Institution Type': '',
+        'Country': '',
+        'Address': '',
+        'Website': '',
+        'Year Established': ''
+      };
+      try {
+        return Object.assign(defaults, JSON.parse(localStorage.getItem('institution_profile') || '{}'));
+      } catch (err) {
+        return defaults;
+      }
+    }
+
+    const PROFILE_FIELDS = {
+      'Institution Name': 'institutionName',
+      'Institution Type': 'institutionType',
+      'Country': 'country',
+      'Address': 'address',
+      'Website': 'website',
+      'Year Established': 'establishedYear'
+    };
+
+    // Prefill profile form from saved data
+    Object.entries(getSavedProfile()).forEach(([key, val]) => {
+      const el = document.getElementById(PROFILE_FIELDS[key]);
+      if (el && val) el.value = val;
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const profile = {
+        'Institution Name': document.getElementById('institutionName').value,
+        'Institution Type': document.getElementById('institutionType').value,
+        'Country': document.getElementById('country').value,
+        'Address': document.getElementById('address').value,
+        'Website': document.getElementById('website').value,
+        'Year Established': document.getElementById('establishedYear').value
+      };
+      try {
+        localStorage.setItem('institution_profile', JSON.stringify(profile));
+      } catch (err) {
+        return showPStatus('Please allow site storage in your browser to save the profile.', true);
+      }
+      showPStatus('Profile saved. It will be included when you submit the questionnaire.');
+    });
+
+    // ---- Contact List (saved locally) ----
+    const cStatus = document.getElementById('contactStatus');
+    const contactsList = document.getElementById('contactsList');
+
+    function showCStatus(text, isError = false) {
+      cStatus.textContent = text;
+      cStatus.className = 'status-msg show ' + (isError ? 'err' : 'ok');
+    }
+
+    function getContacts() {
+      try {
+        return JSON.parse(localStorage.getItem('institution_contacts') || '[]');
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function renderContacts() {
+      const contacts = getContacts();
+      if (contacts.length === 0) {
+        contactsList.innerHTML = '<p style="color: var(--muted); font-size: 14px;">No contacts added yet.</p>';
+        return;
+      }
+      contactsList.innerHTML = '<ul style="margin:0; padding-left:20px; font-size:14px; color:var(--navy);">' +
+        contacts.map(c => `<li style="margin-bottom:8px;"><strong>${c.name}</strong> — ${c.role}${c.email ? ', ' + c.email : ''}${c.phone ? ', ' + c.phone : ''}</li>`).join('') +
+        '</ul>';
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const contact = {
+        name: document.getElementById('contactName').value.trim(),
+        role: document.getElementById('contactRole').value,
+        email: document.getElementById('contactEmail').value.trim(),
+        phone: document.getElementById('contactPhone').value.trim()
+      };
+      if (!contact.name) return showCStatus('Please enter a name.', true);
+      const contacts = getContacts();
+      contacts.push(contact);
+      try {
+        localStorage.setItem('institution_contacts', JSON.stringify(contacts));
+      } catch (err) {
+        return showCStatus('Please allow site storage in your browser.', true);
+      }
+      e.target.reset();
+      renderContacts();
+      showCStatus('Contact added successfully!');
+    });
+
+    renderContacts();
+
     // ---- Zoho Sheet integration (via Supabase Edge Function 'super-task') ----
     const qStatus = document.getElementById('questionnaireStatus');
 
@@ -309,23 +553,6 @@
       if (error) throw new Error(error.message || 'Submission failed.');
       if (!data || data.status !== 'success') {
         throw new Error((data && data.message) || 'Zoho Sheet rejected the submission.');
-      }
-    }
-
-    // Previously saved profile (if any) is merged into the sheet row on submission
-    function getSavedProfile() {
-      const defaults = {
-        'Institution Name': '',
-        'Institution Type': '',
-        'Country': '',
-        'Address': '',
-        'Website': '',
-        'Year Established': ''
-      };
-      try {
-        return Object.assign(defaults, JSON.parse(localStorage.getItem('institution_profile') || '{}'));
-      } catch (err) {
-        return defaults;
       }
     }
 
