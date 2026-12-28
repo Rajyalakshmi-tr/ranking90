@@ -130,146 +130,6 @@
       text-decoration: underline;
     }
 
-    /* Dashboard (post-login) */
-    .questionnaire-layout {
-      display: flex;
-      min-height: calc(100vh - 180px);
-    }
-
-    .sidebar {
-      width: 20%;
-      background: var(--navy);
-      color: white;
-      padding: 30px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .sidebar h2 {
-      margin: 0 0 20px;
-      font-size: 14px;
-      letter-spacing: 0.15em;
-      color: var(--gold-light);
-      font-weight: 700;
-    }
-
-    .sidebar-link {
-      padding: 12px 16px;
-      color: rgba(255, 255, 255, 0.7);
-      text-decoration: none;
-      font-size: 13px;
-      border-radius: 6px;
-      transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sidebar-link:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: white;
-    }
-
-    .sidebar-link.active {
-      background: rgba(197, 161, 106, 0.2);
-      color: var(--gold-light);
-    }
-
-    .sidebar-link-icon {
-      font-size: 16px;
-    }
-
-    .main-content {
-      width: 80%;
-      padding: 40px 60px;
-      background: var(--paper);
-    }
-
-    .main-content h1 {
-      font-family: "Libre Baskerville", Georgia, serif;
-      font-size: 32px;
-      font-weight: 400;
-      color: var(--navy);
-      margin: 0 0 10px;
-    }
-
-    .main-content p {
-      color: var(--muted);
-      font-size: 14px;
-      margin: 0 0 30px;
-    }
-
-    .form-section {
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 30px;
-      margin-bottom: 20px;
-    }
-
-    .form-section h3 {
-      font-size: 18px;
-      color: var(--navy);
-      margin: 0 0 20px;
-      font-weight: 600;
-    }
-
-    .form-group textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .btn-submit {
-      padding: 14px 32px;
-      background: var(--navy);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-submit:hover {
-      background: var(--navy2);
-      transform: translateY(-2px);
-    }
-
-    .content-panel {
-      display: none;
-    }
-
-    .content-panel.active {
-      display: block;
-    }
-
-    @media (max-width: 768px) {
-      .questionnaire-layout {
-        flex-direction: column;
-      }
-
-      .sidebar {
-        width: 100%;
-        padding: 20px;
-      }
-
-      .main-content {
-        width: 100%;
-        padding: 30px 20px;
-      }
-
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-    }
   </style>
 </head>
 <body>
@@ -341,87 +201,9 @@
     </div>
   </main>
 
-  <!-- DASHBOARD VIEW (post-login) -->
-  <div class="questionnaire-layout hidden" id="dashboardView">
-    <aside class="sidebar">
-      <h2>MENU</h2>
-      <a href="#" class="sidebar-link active" data-panel="data-submission">
-        <span class="sidebar-link-icon">📝</span>
-        Data Submission
-      </a>
-      <a href="#" class="sidebar-link" id="logoutLink">
-        <span class="sidebar-link-icon">🚪</span> Logout
-      </a>
-    </aside>
-
-    <main class="main-content">
-      <!-- Data Submission Panel -->
-      <div class="content-panel active" id="panel-data-submission">
-        <h1>Data Submission</h1>
-        <p>Complete the institutional data questionnaire for the 2028 ranking cycle.</p>
-
-        <div class="form-section">
-          <h3>Section 1: Basic Information</h3>
-          <form id="questionnaireForm">
-            <div class="form-group">
-              <label for="q1">1. What is your institution's total student enrollment?</label>
-              <input type="number" id="q1" placeholder="Enter number">
-            </div>
-            <div class="form-group">
-              <label for="q2">2. How many full-time faculty members does your institution have?</label>
-              <input type="number" id="q2" placeholder="Enter number">
-            </div>
-            <div class="form-group">
-              <label for="q3">3. What is the total number of academic programs offered?</label>
-              <input type="number" id="q3" placeholder="Enter number">
-            </div>
-          </form>
-        </div>
-
-        <div class="form-section">
-          <h3>Section 2: Research Output</h3>
-          <div class="form-group">
-            <label for="q4">4. Number of research publications in the last 5 years:</label>
-            <input type="number" id="q4" placeholder="Enter number">
-          </div>
-          <div class="form-group">
-            <label for="q5">5. Total research funding received (in USD):</label>
-            <input type="number" id="q5" placeholder="Enter amount">
-          </div>
-          <div class="form-group">
-            <label for="q6">6. Number of research collaborations with international institutions:</label>
-            <input type="number" id="q6" placeholder="Enter number">
-          </div>
-        </div>
-
-        <div class="form-section">
-          <h3>Section 3: Internationalization</h3>
-          <div class="form-group">
-            <label for="q7">7. Percentage of international students:</label>
-            <input type="number" id="q7" placeholder="Enter percentage" min="0" max="100">
-          </div>
-          <div class="form-group">
-            <label for="q8">8. Percentage of international faculty:</label>
-            <input type="number" id="q8" placeholder="Enter percentage" min="0" max="100">
-          </div>
-          <div class="form-group">
-            <label for="q9">9. Number of exchange programs active:</label>
-            <input type="number" id="q9" placeholder="Enter number">
-          </div>
-        </div>
-
-        <div id="questionnaireStatus" class="status-msg" role="status"></div>
-        <button type="submit" form="questionnaireForm" class="btn-submit">Submit Questionnaire</button>
-      </div>
-    </main>
-  </div>
-
   <script>
     const SUPABASE_URL = 'https://jeaxzurnvuyzuernqovj.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_WfNTASFUCg9jXx4wXkJwug_lvU0Uh1U';
-
-    // Zoho Sheet submission goes through the Supabase Edge Function
-    // 'super-task' (holds the Zoho credentials server-side).
 
     // Demo mode - allows login with dummy credentials
     const DEMO_MODE = true;
@@ -432,7 +214,6 @@
 
     const statusMsg = document.getElementById('statusMsg');
     const loginView = document.getElementById('loginView');
-    const dashboardView = document.getElementById('dashboardView');
     const authSection = document.getElementById('authSection');
     const loginForm = document.getElementById('loginForm');
     const requestForm = document.getElementById('requestForm');
@@ -465,14 +246,10 @@
       statusMsg.className = 'status-msg';
     }
 
-    function showDashboard() {
-      loginView.classList.add('hidden');
-      dashboardView.classList.remove('hidden');
-    }
+    const DASHBOARD_PAGE = 'dashboard.html';
 
-    function showLogin() {
-      dashboardView.classList.add('hidden');
-      loginView.classList.remove('hidden');
+    function goToDashboard() {
+      window.location.href = DASHBOARD_PAGE;
     }
 
     backToLoginBtn.addEventListener('click', () => {
@@ -503,7 +280,7 @@
           return showStatus('Please allow site storage in your browser to use the demo login.', true);
         }
         showStatus('Logged in successfully (Demo Mode). Loading portal...');
-        setTimeout(showDashboard, 800);
+        setTimeout(goToDashboard, 800);
         return;
       }
 
@@ -516,7 +293,7 @@
         showStatus(error.message || 'Login failed.', true);
       } else {
         showStatus('Logged in successfully. Loading portal...');
-        setTimeout(showDashboard, 800);
+        setTimeout(goToDashboard, 800);
       }
     });
 
@@ -551,97 +328,15 @@
 
     async function checkSession() {
       if (isDemoLoggedIn()) {
-        showDashboard();
+        goToDashboard();
         return;
       }
       if (!sb) return;
       const { data: { session } } = await sb.auth.getSession();
       if (session?.user) {
-        showDashboard();
+        goToDashboard();
       }
     }
-
-    // Sidebar navigation
-    document.querySelectorAll('.sidebar-link[data-panel]').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
-        link.classList.add('active');
-        document.querySelectorAll('.content-panel').forEach(panel => panel.classList.remove('active'));
-        document.getElementById(`panel-${link.dataset.panel}`).classList.add('active');
-      });
-    });
-
-    // Logout
-    document.getElementById('logoutLink').addEventListener('click', async (e) => {
-      e.preventDefault();
-      localStorage.removeItem('demo_session');
-      if (sb) await sb.auth.signOut();
-      showLogin();
-    });
-
-    // ---- Zoho Sheet integration (via Supabase Edge Function 'super-task') ----
-    const qStatus = document.getElementById('questionnaireStatus');
-
-    function showQStatus(text, isError = false) {
-      qStatus.textContent = text;
-      qStatus.className = 'status-msg show ' + (isError ? 'err' : 'ok');
-    }
-
-    async function submitToZohoSheet(row) {
-      if (!sb) throw new Error('Backend is not configured.');
-      const { data, error } = await sb.functions.invoke('super-task', { body: row });
-      if (error) throw new Error(error.message || 'Submission failed.');
-      if (!data || data.status !== 'success') {
-        throw new Error((data && data.message) || 'Zoho Sheet rejected the submission.');
-      }
-    }
-
-    // Previously saved profile (if any) is merged into the sheet row on submission
-    function getSavedProfile() {
-      const defaults = {
-        'Institution Name': '',
-        'Institution Type': '',
-        'Country': '',
-        'Address': '',
-        'Website': '',
-        'Year Established': ''
-      };
-      try {
-        return Object.assign(defaults, JSON.parse(localStorage.getItem('institution_profile') || '{}'));
-      } catch (err) {
-        return defaults;
-      }
-    }
-
-    document.getElementById('questionnaireForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const submitBtn = document.querySelector('button[form="questionnaireForm"]');
-      const row = Object.assign({
-        'Submitted At': new Date().toISOString(),
-        'Record Type': 'Submission',
-        'Student Enrollment': document.getElementById('q1').value,
-        'Full-Time Faculty': document.getElementById('q2').value,
-        'Academic Programs': document.getElementById('q3').value,
-        'Research Publications (5 yrs)': document.getElementById('q4').value,
-        'Research Funding (USD)': document.getElementById('q5').value,
-        'International Collaborations': document.getElementById('q6').value,
-        'International Students %': document.getElementById('q7').value,
-        'International Faculty %': document.getElementById('q8').value,
-        'Exchange Programs': document.getElementById('q9').value
-      }, getSavedProfile());
-      if (submitBtn) submitBtn.disabled = true;
-      showQStatus('Submitting to Zoho Sheet...');
-      try {
-        await submitToZohoSheet(row);
-        e.target.reset();
-        showQStatus('Questionnaire submitted successfully!');
-      } catch (err) {
-        showQStatus(err.message || 'Submission failed. Please try again.', true);
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
-    });
 
     checkSession();
   </script>
