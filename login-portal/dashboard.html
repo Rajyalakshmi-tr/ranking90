@@ -623,11 +623,12 @@
   document
     .querySelectorAll('#panel-data-submission input, #panel-data-submission select, #panel-data-submission textarea')
     .forEach(el => {
-      el.disabled = true;
+      if (!el.closest('#editRequestSection')) el.disabled = true;
     });
   document
     .querySelectorAll('#panel-data-submission .form-section')
     .forEach(sec => {
+      if (sec.id === 'editRequestSection') return;
       sec.style.opacity = '0.55';
       sec.style.pointerEvents = 'none';
     });
