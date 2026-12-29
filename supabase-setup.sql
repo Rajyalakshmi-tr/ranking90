@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS access_requests (
   email TEXT NOT NULL,
   institution TEXT NOT NULL,
   role TEXT NOT NULL CHECK (role IN ('student', 'visitor')),
+  message TEXT,
   status TEXT DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   reviewed_at TIMESTAMP WITH TIME ZONE,

@@ -226,17 +226,18 @@
           <td>${escapeHtml(r.email)}</td>
           <td>${escapeHtml(r.institution)}</td>
           <td>${escapeHtml(r.role)}</td>
+          <td style="max-width:220px;">${escapeHtml(r.message || '')}</td>
           <td><span class="badge ${escapeHtml(r.status)}">${escapeHtml(r.status)}</span></td>
           <td>${r.created_at ? new Date(r.created_at).toLocaleString() : ''}</td>
           <td>${r.status === 'pending' ? `
-            <button class="btn-approve" data-action="approve" data-email="${escapeHtml(r.email)}" data-name="${escapeHtml(r.name)}">Approve</button>
+            ${r.name !== 'Data Edit Request' ? `<button class="btn-approve" data-action="approve" data-email="${escapeHtml(r.email)}" data-name="${escapeHtml(r.name)}">Approve</button>` : ''}
             <button class="btn-reject" data-action="reject" data-email="${escapeHtml(r.email)}">Reject</button>
           ` : ''}</td>
         </tr>
       `).join('');
       requestsTable.innerHTML = `
         <table>
-          <thead><tr><th>Name</th><th>Email</th><th>Institution</th><th>Role</th><th>Status</th><th>Requested</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Name</th><th>Email</th><th>Institution</th><th>Role</th><th>Message</th><th>Status</th><th>Requested</th><th>Actions</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
         <div id="credResult"></div>

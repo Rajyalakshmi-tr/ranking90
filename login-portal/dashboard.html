@@ -273,10 +273,21 @@
         <p>Complete the institutional data questionnaire for the 2028 ranking cycle.</p>
 
         <div id="submittedNotice" class="status-msg ok" role="status" style="display:none;">
-          Your data has been submitted and locked. To make changes, please
-          <a href="#" id="editRequestLink" style="color:#165b33; font-weight:600;">send an edit request</a>
-          to the administrator.
+          Your data has been submitted and locked. To make changes, submit an edit request below.
         </div>
+
+        <div class="form-section" id="editRequestSection" style="display:none;">
+          <h3>Request Edit</h3>
+          <form id="editRequestForm">
+            <div class="form-group">
+              <label for="editMessage">Describe the changes you need:</label>
+              <textarea id="editMessage" placeholder="e.g., Question 5 funding amount is incorrect, should be 2500000"></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Send Edit Request</button>
+          </form>
+          <div id="editRequestStatus" class="status-msg" role="status" style="margin-top: 14px;"></div>
+        </div>
+        <button type="button" id="showEditRequestBtn" class="btn-submit" style="display:none; background: var(--ivory); color: var(--navy); border: 1px solid var(--line); margin-bottom: 20px;">Request Edit</button>
 
         <div class="form-section" id="questionnaireSection">
           <h3>Section 1: Basic Information</h3>
@@ -624,28 +635,55 @@
   const submitBtn = document.querySelector('button[form="questionnaireForm"]');
   if (submitBtn) submitBtn.disabled = true;
   submittedNotice.style.display = 'block';
+  showEditRequestBtn.style.display = 'inline-block';
 }
 
     if (isSubmitted()) {
       lockQuestionnaire();
     }
 
-    // Edit request email - prefilled with institution details
-    document.getElementById('editRequestLink').addEventListener('click', (e) => {
+    // Edit request - submits to Supabase access_requests for admin review
+    const showEditRequestBtn = document.getElementById('showEditRequestBtn');
+    const editRequestSection = document.getElementById('editRequestSection');
+    const editRequestStatus = document.getElementById('editRequestStatus');
+
+    function showEditStatus(text, isError = false) {
+      editRequestStatus.textContent = text;
+      editRequestStatus.className = 'status-msg show ' + (isError ? 'err' : 'ok');
+    }
+
+    showEditRequestBtn.addEventListener('click', () => {
+      editRequestSection.style.display = 'block';
+      showEditRequestBtn.style.display = 'none';
+    });
+
+    document.getElementById('editRequestForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!sb) return showEditStatus('Backend is not configured.', true);
+      const message = document.getElementById('editMessage').value.trim();
+      if (!message) return showEditStatus('Please describe the changes you need.', true);
+
       const profile = getSavedProfile();
-      const body = [
-        'I would like to request an edit to my submitted data.',
-        '',
-        `Institution: ${profile['Institution Name'] || 'N/A'}`,
-        `Country: ${profile['Country'] || 'N/A'}`,
-        `Website: ${profile['Website'] || 'N/A'}`,
-        '',
-        'Please describe the changes needed:'
-      ].join('\n');
-      const subject = encodeURIComponent('Data Submission Edit Request');
-      const mailBody = encodeURIComponent(body);
-      window.location.href = `mailto:admin@trranking.com?subject=${subject}&body=${mailBody}`;
+      let email = 'demo@trranking.com';
+      try {
+        const { data: { user } } = await sb.auth.getUser();
+        if (user?.email) email = user.email;
+      } catch (err) { /* demo session */ }
+
+      const { error } = await sb.from('access_requests').insert({
+        name: 'Data Edit Request',
+        email,
+        institution: profile['Institution Name'] || 'Unknown institution',
+        role: 'visitor',
+        message
+      });
+
+      if (error) {
+        showEditStatus(error.message || 'Could not send edit request.', true);
+      } else {
+        document.getElementById('editMessage').value = '';
+        showEditStatus('Edit request sent. An administrator will review it.');
+      }
     });
 
     document.getElementById('questionnaireForm').addEventListener('submit', async (e) => {
