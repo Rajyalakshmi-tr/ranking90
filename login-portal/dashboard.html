@@ -133,6 +133,10 @@
       gap: 20px;
     }
 
+    .form-row-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
     .content-panel {
       display: none;
     }
@@ -191,7 +195,8 @@
         padding: 30px 20px;
       }
 
-      .form-row {
+      .form-row,
+      .form-row-4 {
         grid-template-columns: 1fr;
       }
     }
@@ -354,7 +359,7 @@
         <div class="form-section">
           <h3>Add Contact</h3>
           <form id="contactForm">
-            <div class="form-row">
+            <div class="form-row form-row-4">
               <div class="form-group">
                 <label for="contactName">Full Name</label>
                 <input type="text" id="contactName" placeholder="Enter full name">
@@ -369,14 +374,14 @@
                   <option value="other">Other</option>
                 </select>
               </div>
-            </div>
-            <div class="form-group">
-              <label for="contactEmail">Email</label>
-              <input type="email" id="contactEmail" placeholder="Enter email address">
-            </div>
-            <div class="form-group">
-              <label for="contactPhone">Phone</label>
-              <input type="tel" id="contactPhone" placeholder="Enter phone number">
+              <div class="form-group">
+                <label for="contactEmail">Email</label>
+                <input type="email" id="contactEmail" placeholder="Enter email address">
+              </div>
+              <div class="form-group">
+                <label for="contactPhone">Phone</label>
+                <input type="tel" id="contactPhone" placeholder="Enter phone number">
+              </div>
             </div>
             <button type="submit" class="btn-submit">Add Contact</button>
           </form>
