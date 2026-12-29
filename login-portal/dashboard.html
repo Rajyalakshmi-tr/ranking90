@@ -274,7 +274,7 @@
 
         <div id="submittedNotice" class="status-msg ok" role="status" style="display:none;">
           Your data has been submitted and locked. To make changes, please
-          <a href="mailto:admin@trranking.com?subject=Data%20Submission%20Edit%20Request" style="color:#165b33; font-weight:600;">send an edit request</a>
+          <a href="#" id="editRequestLink" style="color:#165b33; font-weight:600;">send an edit request</a>
           to the administrator.
         </div>
 
@@ -629,6 +629,24 @@
     if (isSubmitted()) {
       lockQuestionnaire();
     }
+
+    // Edit request email - prefilled with institution details
+    document.getElementById('editRequestLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      const profile = getSavedProfile();
+      const body = [
+        'I would like to request an edit to my submitted data.',
+        '',
+        `Institution: ${profile['Institution Name'] || 'N/A'}`,
+        `Country: ${profile['Country'] || 'N/A'}`,
+        `Website: ${profile['Website'] || 'N/A'}`,
+        '',
+        'Please describe the changes needed:'
+      ].join('\n');
+      const subject = encodeURIComponent('Data Submission Edit Request');
+      const mailBody = encodeURIComponent(body);
+      window.location.href = `mailto:admin@trranking.com?subject=${subject}&body=${mailBody}`;
+    });
 
     document.getElementById('questionnaireForm').addEventListener('submit', async (e) => {
       e.preventDefault();
