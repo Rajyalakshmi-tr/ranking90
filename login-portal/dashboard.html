@@ -638,14 +638,15 @@
   showEditRequestBtn.style.display = 'inline-block';
 }
 
+    const showEditRequestBtn = document.getElementById('showEditRequestBtn');
+    const editRequestSection = document.getElementById('editRequestSection');
+    const editRequestStatus = document.getElementById('editRequestStatus');
+
     if (isSubmitted()) {
       lockQuestionnaire();
     }
 
     // Edit request - submits to Supabase access_requests for admin review
-    const showEditRequestBtn = document.getElementById('showEditRequestBtn');
-    const editRequestSection = document.getElementById('editRequestSection');
-    const editRequestStatus = document.getElementById('editRequestStatus');
 
     function showEditStatus(text, isError = false) {
       editRequestStatus.textContent = text;
